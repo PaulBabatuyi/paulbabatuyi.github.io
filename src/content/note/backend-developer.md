@@ -1,7 +1,7 @@
 ---
 title: Microservice E-Commerce Platform
-description: Scalable Microservices-Based E-Commerce Backend in Go
-publishDate: "2024-3-14T11:23:00Z"
+description: Scalable Microservices-Based E-Commerce Backend in Go"
+publishDate: "2023-10-14T11:23:00Z"
 ---
  [GitHub repo](https://github.com/PaulBabatuyi/microservice-ecommerce)
  
