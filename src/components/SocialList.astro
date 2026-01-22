@@ -13,15 +13,35 @@ const socialLinks: {
 	name: string;
 }[] = [
 	{
+		friendlyName: "Email",
+		link: "mailto:paulbabatuyi@gmail.com",
+		name: "mdi:email",
+	},
+	{
 		friendlyName: "Github",
-		link: "https://github.com/chrismwilliams/astro-cactus",
+		link: "https://github.com/paulbabatuyi",
 		name: "mdi:github",
+	},
+	{
+		friendlyName: "LinkedIn",
+		link: "https://linkedin.com/in/paulbabatuyi",
+		name: "mdi:linkedin",
+	},
+	{
+		friendlyName: "X",
+		link: "https://x.com/paulbabatuyi",
+		name: "mdi:twitter",
+	},
+	{
+		friendlyName: "Dev.to",
+		link: "https://dev.to/paulbabatuyi",
+		name: "mdi:medium",
 	},
 ];
 ---
 
-<div class="flex flex-wrap items-end gap-x-2">
-	<p>Find me on</p>
+<div class="flex flex-wrap items-end gap-x-4 py-7">
+	<p class="mb-2">Find me on</p>
 	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
 		{
 			socialLinks.map(({ friendlyName, isWebmention, link, name }) => (

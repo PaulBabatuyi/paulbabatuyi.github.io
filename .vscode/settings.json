@@ -18,5 +18,8 @@
 	"files.associations": {
 		"*.css": "tailwindcss"
 	},
-	"tailwindCSS.experimental.configFile": "./src/styles/global.css"
+	"tailwindCSS.experimental.configFile": "./src/styles/global.css",
+	"cSpell.words": [
+		"coachable"
+	]
 }
