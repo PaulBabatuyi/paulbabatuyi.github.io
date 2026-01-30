@@ -24,7 +24,7 @@ import { expressiveCodeOptions, siteConfig } from "./src/site.config";
 // https://astro.build/config
 export default defineConfig({
 	site: "http://localhost:4321",
- output: 'server', // or 'hybrid' if you want some static pages
+  output: 'static', // or 'hybrid' if you want some static pages
 //   adapter: cloudflare(),
 	image: {
 		domains: ["webmention.io"],
