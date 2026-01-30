@@ -18,10 +18,14 @@ import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* Add adm
 import { remarkGithubCard } from "./src/plugins/remark-github-card";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 import { expressiveCodeOptions, siteConfig } from "./src/site.config";
+// import cloudflare from '@astrojs/cloudflare';
+
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://paulbabatuyi.dev",
+	site: "http://localhost:4321",
+ output: 'server', // or 'hybrid' if you want some static pages
+//   adapter: cloudflare(),
 	image: {
 		domains: ["webmention.io"],
 	},
@@ -35,7 +39,7 @@ export default defineConfig({
 			// See: https://github.com/alextim/astro-lib/blob/main/packages/astro-webmanifest/README.md
 			name: siteConfig.title,
 			short_name: "Paul Babatuyi", // optional
-			description:  "Backend Engineer | Go, gRPC, Microservices",
+			description:  "Backend Engineer | Golang , Microservices",
 			lang: siteConfig.lang,
 			icon: "public/icon.svg", // the source for generating favicon & icons
 			icons: [

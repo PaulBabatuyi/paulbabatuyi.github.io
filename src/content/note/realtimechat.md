@@ -1,7 +1,7 @@
 ---
 title: RealTimeChat-gRPC
 description: Production-Ready Real-Time 1-on-1 Chat API with gRPC Bidirectional Streaming
-publishDate: "2024-12-14T11:23:00Z"
+publishDate: "2025-11-14T11:23:00Z"
 ---
  [GitHub repo](https://github.com/PaulBabatuyi/reaTimeChat-gRPC) 
 

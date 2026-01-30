@@ -1,12 +1,11 @@
 ---
-title: Junior Backend Developer
-description: Backend Development at TechCorp Solutions
-publishDate: "2024-03-01T09:00:00Z"
-endDate: "2024-08-31T17:00:00Z"
+title: Backend Developer
+description: Backend Development at Delivery Point Logistics
+publishDate: "2025-03-01T09:00:00Z"
 
 ---
 [Delivery Point Logistics](https://www.deliverypointbh.)
-#### location: Delaware - Remote | to 2024-03-31
+#### location: Tubli, Manama - Remote | to 2024-03-31
 
 
 Developed and maintained RESTful APIs using Go and Node.js, serving over 50,000 daily active users with 99.5% uptime.

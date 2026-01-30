@@ -1,7 +1,7 @@
 ---
 title: BMG-Go-Backend
 description: Inventory Management Backend for React Native Mobile App"
-publishDate: "2023-10-14T11:23:00Z"
+publishDate: "2025-10-14T11:23:00Z"
 ---
 [Github repo](https://github.com/PaulBabatuyi/BMG-Go-Backend)
 	
