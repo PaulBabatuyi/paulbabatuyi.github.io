@@ -1,0 +1,122 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import PostPreview from "@/components/blog/PostPreview.astro";
+import Note from "@/components/note/Note.astro";
+import SocialList from "@/components/SocialList.astro";
+import { getAllPosts } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { collectionDateSort } from "@/utils/date";
+
+// Posts
+const MAX_POSTS = 10;
+const allPosts = await getAllPosts();
+const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
+const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
+
+// Projects
+const MAX_NOTES = 5;
+const allNotes = await getCollection("note");
+const latestNotes = allNotes
+	.sort(collectionDateSort)
+	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
+---
+
+<PageLayout meta={{ title: "Home" }}>
+	<section>
+		<h1 class="title mb-6">
+			I'm honoured to have you here, kindly download
+			<a
+				class="bg-accent/10 rounded-full px-4 py-2 text-sm"
+				href="/Paul_Babatuyi.pdf"
+				download>CV📩</a
+			>
+		</h1>
+
+		<h3 class="text-accent font-bold">I'm a curious, resilient and coachable Backend Engineer,</h3>
+
+		<p class="mb-4">
+			with 5+ years experience building monolithic & microservice applications. I specialize in
+			building high-performance Go services using gRPC, REST APIs, and GraphQL for cloud-native
+			applications.
+		</p>
+		<p class="mb-4">
+			I work across different domains including e-commerce, health services, logistics, and SaaS.
+			Expert in Test-Driven Development, System Design & Architecture, API & Database Design,
+			implementing security best practices, and observability with metrics and tracing.
+		</p>
+
+		<SocialList />
+	</section>
+	<section class="mt-8">
+		<h2 class="title text-accent mb-6 text-xl">Technology</h2>
+		<div class="flex flex-wrap gap-4">
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Golang</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Python</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">REST API</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">gRPC</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">GraphQL</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">WebSocket</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Typescript</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Javascript</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">PostgreSQL</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">MySQL</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">MongoDB</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Redis</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Gin</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Echo</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">OAuth2</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">JWT</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kafka</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Ngnix</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Docker</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kubernetes</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Bash</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Linux</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">GitHub Actions CI/CD</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Amazon Web Service (AWS)</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Google Cloud Platform (GCP)</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Test-Driven Design</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">React</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">React Native</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Terraform</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Elasticsearch</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Prometheus</p>
+			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Grafana</p>
+		</div>
+	</section>
+
+	{
+		latestNotes.length > 0 && (
+			<section class="mt-16">
+				<h2 class="title text-accent mb-6 text-xl">
+					<a href="/notes/">Experiences & Projects</a>
+				</h2>
+
+				<ul class="mt-3 space-y-6" role="list">
+					{latestNotes.map((note) => (
+						<li>
+							<Note note={note} as="h3" isPreview />
+						</li>
+					))}
+				</ul>
+				<span class="mt-4 block sm:text-end">
+					<a class="hover:text-link" href="/notes/">
+						View all <span aria-hidden="true">→</span>
+					</a>
+				</span>
+			</section>
+		)
+	}
+	<section class="mt-16">
+		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">Blogs</a></h2>
+		<ul class="space-y-4" role="list">
+			{
+				latestPosts.map((p) => (
+					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
+						<PostPreview post={p} />
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</PageLayout>
