@@ -26,7 +26,7 @@ import vercel from '@astrojs/vercel/serverless'
 export default defineConfig({
 	site: "http://localhost:4321",
   output: 'server', 
-  adapter: vercel(),
+adapter: vercel({}),
 	image: {
 		domains: ["webmention.io"],
 	},
