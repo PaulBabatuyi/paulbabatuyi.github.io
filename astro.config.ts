@@ -19,13 +19,15 @@ import { remarkGithubCard } from "./src/plugins/remark-github-card";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 import { expressiveCodeOptions, siteConfig } from "./src/site.config";
 // import cloudflare from '@astrojs/cloudflare';
-import vercel from '@astrojs/vercel';
+import vercel from '@astrojs/vercel/static';
+export const prerender = false;
+
 
 // https://astro.build/config
 export default defineConfig({
 	site: "http://localhost:4321",
-    output: "server", // or 'hybrid' if you want some static pages
-   adapter: vercel({}),
+    output: "static", // or 'hybrid' if you want some static pages
+    adapter: vercel({}),
 	image: {
 		domains: ["webmention.io"],
 	},
