@@ -4,7 +4,7 @@ My personal website and technical blog built with Astro and the Cactus theme.
 
 ## About
 
-Backend Engineer specializing in Golang, and microservices architecture.
+Software Engineer specializing in Golang, and microservices architecture.
 
 ## Contact
 

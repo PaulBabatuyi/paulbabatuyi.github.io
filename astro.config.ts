@@ -41,7 +41,7 @@ export default defineConfig({
 			// See: https://github.com/alextim/astro-lib/blob/main/packages/astro-webmanifest/README.md
 			name: siteConfig.title,
 			short_name: "Paul Babatuyi", // optional
-			description:  "Backend Engineer | Golang , Microservices",
+			description:  "Software Engineer | Golang , Microservices",
 			lang: siteConfig.lang,
 			icon: "public/icon.svg", // the source for generating favicon & icons
 			icons: [

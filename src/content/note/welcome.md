@@ -1,6 +1,6 @@
 ---
-title: Backend Developer
-description: Backend Development at Delivery Point Logistics
+title: Software Developer
+description: Software Development at Delivery Point Logistics
 publishDate: "2025-03-01T09:00:00Z"
 
 ---
