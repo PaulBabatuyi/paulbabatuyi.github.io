@@ -23,63 +23,147 @@ const latestNotes = allNotes
 
 <PageLayout meta={{ title: "Home" }}>
 	<section>
-		<h1 class="title mb-6">
-			I'm honoured to have you here, kindly download
-			<a class="bg-accent/10 rounded-full px-4 py-2 text-sm" href="/Paul_Babatuyi.pdf" download
-				>CV📩</a
+		<h1 class="title mb-4">Hi, I'm Paul Babatuyi</h1>
+
+		<h2 class="text-accent mb-6 text-2xl font-bold">
+			Software Engineer specializing in scalable backend systems
+		</h2>
+
+		<p class="mb-4">
+			With 5+ years' experience building high-performance Go and TypeScript services using gRPC,
+			REST APIs, and GraphQL. I architect and deliver robust microservices and monolithic
+			applications for cloud-native environments.
+		</p>
+		<p class="mb-6">
+			I work across diverse domains including e-commerce, health services, logistics, and SaaS
+			platforms. Expert in Test-Driven Development (TDD), System Design & Architecture, API &
+			Database Design, security best practices, and comprehensive observability with metrics and
+			distributed tracing.
+		</p>
+
+		<div class="mb-6 flex flex-wrap items-center gap-4">
+			<a
+				class="bg-accent hover:bg-accent/90 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-colors"
+				href="https://drive.google.com/uc?export=download&id=102K0gA-XrEWOePUIp_qe4ru2rDHwdhs6"
+				target="_blank"
+				rel="noopener noreferrer"
 			>
-		</h1>
-
-		<h3 class="text-accent font-bold">I'm a curious, resilient and coachable Software Engineer,</h3>
-
-		<p class="mb-4">
-			with 5+ years experience building monolithic & microservice applications. I specialize in
-			building high-performance Go and TypeScript services using gRPC, REST APIs, and GraphQL for
-			cloud-native applications.
-		</p>
-		<p class="mb-4">
-			I work across different domains including e-commerce, health services, logistics, and SaaS.
-			Expert in Test-Driven Development, System Design & Architecture, API & Database Design,
-			implementing security best practices, and observability with metrics and tracing.
-		</p>
+				Download CV
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="16"
+					height="16"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+					<polyline points="7 10 12 15 17 10"></polyline>
+					<line x1="12" y1="15" x2="12" y2="3"></line>
+				</svg>
+			</a>
+		</div>
 
 		<SocialList />
 	</section>
-	<section class="mt-8">
-		<h2 class="title text-accent mb-6 text-xl">Technology</h2>
-		<div class="flex flex-wrap gap-4">
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Golang</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Python</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">REST API</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">gRPC</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">GraphQL</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">WebSocket</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Typescript</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Javascript</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">PostgreSQL</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">MySQL</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">MongoDB</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Redis</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Gin</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Echo</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">OAuth2</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">JWT</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kafka</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Ngnix</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Docker</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kubernetes</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Bash</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Linux</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">GitHub Actions CI/CD</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Amazon Web Service (AWS)</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Google Cloud Platform (GCP)</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Test-Driven Design</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">React</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">React Native</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Terraform</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Elasticsearch</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Prometheus</p>
-			<p class="bg-accent/10 rounded-full px-4 py-2 text-sm">Grafana</p>
+
+	<section class="mt-12">
+		<h2 class="title text-accent mb-6 text-xl">Tech Stack</h2>
+
+		<div class="space-y-6">
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Languages</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Go</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">TypeScript</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">JavaScript</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Python</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Bash</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
+					Frontend & Mobile
+				</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">React</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">React Native</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Backend & APIs</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">gRPC</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">REST API</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">GraphQL</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">WebSocket</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Gin</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Echo</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
+					Databases & Caching
+				</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">PostgreSQL</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">MySQL</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">MongoDB</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Redis</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Elasticsearch</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Security & Auth</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">OAuth2</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">JWT</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">DevOps & Cloud</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Docker</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kubernetes</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">AWS</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">GCP</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Terraform</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">GitHub Actions</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Nginx</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Linux</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
+					Messaging & Observability
+				</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kafka</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Prometheus</span>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Grafana</span>
+				</div>
+			</div>
+
+			<div>
+				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Practices</h3>
+				<div class="flex flex-wrap gap-2">
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm"
+						>Test-Driven Development (TDD)</span
+					>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Microservices Architecture</span
+					>
+					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">CI/CD</span>
+				</div>
+			</div>
 		</div>
 	</section>
 
