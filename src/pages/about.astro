@@ -3,7 +3,8 @@ import PageLayout from "@/layouts/Base.astro";
 import { Icon } from "astro-icon/components";
 
 const meta = {
-	description: "I'm an experienced Software Engineer",
+	description:
+		"Software Engineer with 5+ years building scalable backend systems with Go, TypeScript, and cloud technologies",
 	title: "About Me",
 };
 
@@ -45,82 +46,85 @@ const socialLinks: {
 	<h1 class="title mb-6">About Me</h1>
 	<div class="prose prose-sm prose-cactus max-w-none">
 		<p>
-			Hi, I'm Paul Babatuyi, a Software Engineer passionate about building scalable monolithic and
-			microservice backend applications. I specialize in building high-performance Go and TypeScript
-			services using gRPC, REST API, and GraphQL for cloud-native application.
+			Hi, I'm Paul Babatuyi, a Software Engineer with a passion for building robust, scalable
+			systems that solve real-world problems. With 5+ years of hands-on experience, I architect and
+			develop high-performance backend services using Go and TypeScript, specializing in gRPC, REST
+			APIs, and GraphQL for cloud-native applications.
 		</p>
-		<h1>
-			<h3 class="title mb-6">What I DO</h3>
-			<ul class="list-inside list-disc" role="list">
-				<li>
-					I specialize in building high-performance Go and TypeScript services with gRPC and REST
-					APIs. My expertise includes microservices architecture, database design, security best
-					practices, and implementing comprehensive observability solutions.
-				</li>
 
-				<li>
-					I've worked across various domains including e-commerce platforms, health services,
-					logistics systems, and SaaS applications.
-				</li>
-			</ul>
+		<p>
+			I thrive in the intersection of technical excellence and practical problem-solving. Whether
+			it's designing microservices architectures, optimizing database performance, or implementing
+			comprehensive observability solutions, I focus on delivering systems that are not just
+			functional, but maintainable and scalable.
+		</p>
 
-			<h3 class="title mb-6">Certificate</h3>
-			<ul class="list-inside list-disc" role="list">
-				<li>
-					Google Developer Student 2023-2024 <a
-						class="bg-accent/10 mb-3 rounded-full px-4 py-2 text-sm"
-						href="/Babatuyi_Paul_GDSC_2023-24_Certificate.pdf"
-						download>download</a
-					>
-				</li>
+		<h3 class="title mt-8 mb-4">What I Do</h3>
+		<ul class="list-inside list-disc space-y-2" role="list">
+			<li>
+				<strong>Backend Engineering:</strong> Design and build scalable microservices and APIs using Go,
+				TypeScript, gRPC, and GraphQL
+			</li>
+			<li>
+				<strong>System Architecture:</strong> Design distributed systems with focus on performance, reliability,
+				and maintainability
+			</li>
+			<li>
+				<strong>Database Design:</strong> Architect and optimize relational (PostgreSQL, MySQL) and NoSQL
+				(MongoDB, Redis) databases
+			</li>
+			<li>
+				<strong>DevOps & Cloud:</strong> Deploy and manage applications on AWS and GCP using Docker, Kubernetes,
+				and Terraform
+			</li>
+			<li>
+				<strong>Observability:</strong> Implement monitoring, metrics, and distributed tracing with Prometheus,
+				Grafana, and OpenTelemetry
+			</li>
+		</ul>
 
-				<li>Microsoft Student Ambassador 2021-2022</li>
-			</ul>
+		<h3 class="title mt-8 mb-4">Experience Across Domains</h3>
+		<p>
+			I've delivered solutions across diverse industries including e-commerce platforms, healthcare
+			services, logistics systems, and SaaS applications. This cross-domain experience helps me
+			understand different business contexts and deliver tailored technical solutions.
+		</p>
 
-			<h3 class="title">Let's Connect</h3>
-
-			<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
-				{
-					socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
-						<li class="flex">
-							<a
-								class="hover:text-link inline-block"
-								href={link}
-								rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
-								target="_blank"
-							>
-								<Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
-								<span class="sr-only">{friendlyName}</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-			<!-- <a
-					class="cactus-link mr-3 inline-block"
-					href="mailto:paulbabatuyi@gmail.com"
-					rel="noreferrer"
-					
-					target="_blank">Email</a
-				>
+		<h3 class="title mt-8 mb-4">Certifications</h3>
+		<ul class="list-inside list-disc space-y-2" role="list">
+			<li>
+				<strong>Google Developer Student Club Lead</strong> (2023-2024)
 				<a
-					class="cactus-link mr-3 inline-block"
-					href="https://github.com/paulbabatuyi"
-					rel="noreferrer"
-					target="_blank">Github</a
+					class="bg-accent/10 hover:bg-accent/20 ml-2 inline-block rounded-full px-3 py-1 text-xs transition-colors"
+					href="/Babatuyi_Paul_GDSC_2023-24_Certificate.pdf"
+					download>Download Certificate</a
 				>
-				<a
-					class="cactus-link mr-3 inline-block"
-					href="https://linkedin.com/in/paulbabatuyi"
-					rel="noreferrer"
-					target="_blank">LinkedIn</a
-				>
-				<a
-					class="cactus-link mr-3 inline-block"
-					href="https://x.com/paulbabatuyi"
-					rel="noreferrer"
-					target="_blank">Twitter/X</a
-				> -->
-		</h1>
+			</li>
+			<li><strong>Microsoft Student Ambassador</strong> (2021-2022)</li>
+		</ul>
+
+		<h3 class="title mt-8 mb-4">Let's Connect</h3>
+		<p class="mb-4">
+			I'm always interested in collaborating on interesting projects, discussing technical
+			challenges, or exploring new opportunities. Feel free to reach out!
+		</p>
+
+		<ul class="flex flex-1 items-center gap-x-4 sm:flex-initial">
+			{
+				socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
+					<li class="flex">
+						<a
+							class="hover:text-link inline-block transition-transform hover:scale-110"
+							href={link}
+							rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
+							target="_blank"
+						>
+							<Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
+							<span class="sr-only">{friendlyName}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </PageLayout>
