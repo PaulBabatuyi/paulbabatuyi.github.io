@@ -18,10 +18,7 @@ import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* Add adm
 import { remarkGithubCard } from "./src/plugins/remark-github-card";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 import { expressiveCodeOptions, siteConfig } from "./src/site.config";
-// import cloudflare from '@astrojs/cloudflare';
 import vercel from '@astrojs/vercel';
-export const prerender = false;
-
 
 // https://astro.build/config
 export default defineConfig({
