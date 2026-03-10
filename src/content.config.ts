@@ -53,4 +53,18 @@ const tag = defineCollection({
 	}),
 });
 
-export const collections = { post, note, tag };
+const experience = defineCollection({
+	loader: glob({ base: "./src/content/experience", pattern: "**/*.{md,mdx}" }),
+	schema: baseSchema.extend({
+		description: z.string(),
+		company: z.string(),
+		location: z.string(),
+		position: z.string(),
+		startDate: z.string(),
+		endDate: z.string(),
+		type: z.enum(["work", "education", "volunteer"]).default("work"),
+		order: z.number().optional(),
+	}),
+});
+
+export const collections = { post, note, tag, experience };

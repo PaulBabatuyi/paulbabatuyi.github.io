@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import PostPreview from "@/components/blog/PostPreview.astro";
 import Note from "@/components/note/Note.astro";
+import Experience from "@/components/experience/Experience.astro";
 import SocialList from "@/components/SocialList.astro";
 import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
@@ -13,8 +14,17 @@ const allPosts = await getAllPosts();
 const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
 const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
 
+// Experience
+const allExperiences = await getCollection("experience");
+const sortedExperiences = allExperiences.sort((a, b) => {
+	const orderA = a.data.order ?? 999;
+	const orderB = b.data.order ?? 999;
+	return orderA - orderB;
+});
+const latestExperience = sortedExperiences[0];
+
 // Projects
-const MAX_NOTES = 5;
+const MAX_NOTES = 3;
 const allNotes = await getCollection("note");
 const latestNotes = allNotes
 	.sort(collectionDateSort)
@@ -168,10 +178,28 @@ const latestNotes = allNotes
 	</section>
 
 	{
+		latestExperience && (
+			<section class="mt-16">
+				<h2 class="title text-accent mb-6 text-xl">
+					<a href="/experience/">Recent Experience</a>
+				</h2>
+
+				<div class="mt-3">
+					<Experience experience={latestExperience} as="h3" isPreview />
+				</div>
+				<span class="mt-4 block sm:text-end">
+					<a class="hover:text-link" href="/experience/">
+						View all experience <span aria-hidden="true">→</span>
+					</a>
+				</span>
+			</section>
+		)
+	}
+	{
 		latestNotes.length > 0 && (
 			<section class="mt-16">
 				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/notes/">Experiences & Projects</a>
+					<a href="/notes/">Projects</a>
 				</h2>
 
 				<ul class="mt-3 space-y-6" role="list">
@@ -183,7 +211,7 @@ const latestNotes = allNotes
 				</ul>
 				<span class="mt-4 block sm:text-end">
 					<a class="hover:text-link" href="/notes/">
-						View all <span aria-hidden="true">→</span>
+						View all projects <span aria-hidden="true">→</span>
 					</a>
 				</span>
 			</section>

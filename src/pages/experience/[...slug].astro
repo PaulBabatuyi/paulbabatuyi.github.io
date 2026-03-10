@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Experience from "@/components/experience/Experience.astro";
+import PageLayout from "@/layouts/Base.astro";
+
+export const prerender = true;
+
+export const getStaticPaths = (async () => {
+	const allExperiences = await getCollection("experience");
+	return allExperiences.map((experience) => ({
+		params: { slug: experience.id },
+		props: { experience },
+	}));
+}) satisfies GetStaticPaths;
+
+export type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { experience } = Astro.props;
+
+const meta = {
+	description: experience.data.description,
+	title: experience.data.title,
+};
+---
+
+<PageLayout meta={meta}>
+	<div class="mb-8">
+		<a class="cactus-link inline-block hover:text-link" href="/experience/">← Back to Experience</a>
+	</div>
+	<Experience as="h1" experience={experience} />
+</PageLayout>
