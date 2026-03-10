@@ -3,15 +3,37 @@ title: UploadStream-gRPC
 description: High-Performance File Upload/Download Service with gRPC Streaming
 publishDate: "2025-12-14T11:23:00Z"
 ---
-  [GitHub repo](https://github.com/PaulBabatuyi/uploadstream-gRPC) 
 
+**Tech Stack:** Golang, gRPC, PostgreSQL, Kubernetes, Prometheus, Protocol Buffers  
+**GitHub:** [UploadStream-gRPC](https://github.com/PaulBabatuyi/uploadstream-gRPC)
 
- Developed a production-ready file transfer service in Go, leveraging gRPC client/server streaming for   efficient handling of large (multi-GB) files.
+## Overview
 
- Implemented chunked bidirectional streaming (64KB default) for memory-efficient transfers, supporting resumable uploads/downloads without loading entire files.
+Production-ready file transfer service in Go leveraging gRPC streaming for efficient multi-GB file handling, capable of **10k+ daily uploads**.
 
- Integrated PostgreSQL for ACID-compliant metadata storage (user ownership, pagination, soft-delete with deleted_at), filesystem abstraction for data, and proto-validate for input validation via Buf toolchain.
+## Key Features
 
- Provided Kubernetes manifests for scalable deployment, incorporated Prometheus metrics/alerts (capable of 10k+ daily uploads), and added Makefile for build/test automation and migrations.
+### High-Performance Streaming
+- gRPC client/server streaming for large file handling
+- Chunked bidirectional streaming (**64KB default chunks**)
+- Memory-efficient transfers without loading entire files
+- Resumable uploads and downloads
 
- Demonstrated modern Go practices (generics, gRPC ecosystem) and cloud-native best practices.
+### Data Management
+- PostgreSQL for **ACID-compliant metadata storage**
+- User ownership tracking and access control
+- Pagination support for file listings
+- Soft-delete with `deleted_at` timestamps
+- Filesystem abstraction for flexible storage backends
+
+### Validation & Tooling
+- proto-validate for input validation
+- Protocol Buffers managed with Buf toolchain
+- Makefile for build/test automation and database migrations
+
+### Cloud-Native & Observability
+- Kubernetes manifests for scalable deployment
+- Prometheus metrics and alerts for monitoring
+- Production-ready configuration
+- Modern Go practices (generics, gRPC ecosystem)
+- Cloud-native architecture and best practices

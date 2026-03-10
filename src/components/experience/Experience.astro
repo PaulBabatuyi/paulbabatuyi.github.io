@@ -1,0 +1,43 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
+	experience: CollectionEntry<"experience">;
+	isPreview?: boolean | undefined;
+};
+
+const { as: Tag = "div", experience, isPreview = false } = Astro.props;
+const { Content } = await render(experience);
+---
+
+<article
+	class:list={[isPreview && "bg-global-text/5 inline-grid rounded-md px-4 py-3"]}
+	data-pagefind-body={isPreview ? false : true}
+>
+	<Tag class="title" class:list={{ "text-base": isPreview }}>
+		{
+			isPreview ? (
+				<a class="cactus-link" href={`/experience/${experience.id}/`}>
+					{experience.data.title}
+				</a>
+			) : (
+				<>{experience.data.title}</>
+			)
+		}
+	</Tag>
+	<div class="mt-1 text-sm">
+		<span class="font-semibold">{experience.data.position}</span>
+		{" · "}
+		<span class="text-accent">{experience.data.company}</span>
+	</div>
+	<div class="text-sm opacity-70">
+		{experience.data.startDate} – {experience.data.endDate} · {experience.data.location}
+	</div>
+	<div
+		class="prose prose-sm prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
+		class:list={{ "line-clamp-4": isPreview }}
+	>
+		{isPreview ? <p>{experience.data.description}</p> : <Content />}
+	</div>
+</article>

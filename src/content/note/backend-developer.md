@@ -1,17 +1,29 @@
 ---
 title: Microservice E-Commerce Platform
-description: Scalable Microservices-Based E-Commerce Backend in Go"
+description: Full Stack microservices platform with React/React Native TSX and Golang backend
 publishDate: "2025-05-14T11:23:00Z"
 ---
 
-[GitHub repo](https://github.com/PaulBabatuyi/microservice-ecommerce)
+**Tech Stack:** React, React Native TSX, Golang, NGINX, Stripe, Twilio, MongoDB, PostgreSQL  
+**GitHub:** [microservice-ecommerce](https://github.com/PaulBabatuyi/microservice-ecommerce)
 
-Designed and implemented modular microservices architecture separating user management, product catalog, cart, orders, payments, and notifications.
+## Overview
 
-Built NGINX API Gateway for request routing, load balancing, and traffic management, reducing latency by up to 10% under load.
+Full-stack microservice e-commerce platform built with React/React Native TSX frontend and Golang microservices backend.
 
-Integrated Stripe for payments, Twilio for notifications, and MongoDB/PostgreSQL for flexible persistent storage across services.
+## Key Features
 
-Containerized all components with Docker/Docker Compose; established GitHub Actions CI/CD for automated testing/builds.
+### Architecture
+- Designed modular microservices separating user management, product catalog, cart, orders, payments, and notifications
+- Built NGINX API Gateway for request routing, load balancing, and traffic management
+- **Reducing latency by up to 10%** under load
 
-Applied environment-based configs, caching, and third-party integrations for maintainable, production-grade systems.
+### Integrations
+- Integrated **Stripe** for payment processing
+- Integrated **Twilio** for SMS and notification services
+- MongoDB & PostgreSQL for flexible persistent storage across services
+
+### DevOps
+- Full Docker/Docker Compose containerization for all services
+- GitHub Actions CI/CD pipeline for automated testing and builds
+- Environment-based configurations for development, staging, and production
