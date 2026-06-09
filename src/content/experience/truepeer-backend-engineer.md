@@ -5,7 +5,7 @@ company: "TruePeer"
 location: "Lagos, Nigeria · Remote"
 position: "Backend Engineer"
 startDate: "Feb 2025"
-endDate: "Precent"
+endDate: "Present"
 type: "work"
 order: 1
 ---
