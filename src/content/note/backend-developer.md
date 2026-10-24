@@ -1,29 +1,21 @@
 ---
 title: Microservice E-Commerce Platform
-description: Full Stack microservices platform with React/React Native TSX and Golang backend
+description: An e-commerce API project exploring service boundaries, an NGINX gateway, payments, notifications, and containerized development.
 publishDate: "2025-05-14T11:23:00Z"
 ---
 
-**Tech Stack:** React, React Native TSX, Golang, NGINX, Stripe, Twilio, MongoDB, PostgreSQL  
-**GitHub:** [microservice-ecommerce](https://github.com/PaulBabatuyi/microservice-ecommerce)
+**Stack:** Go, MongoDB, NGINX, Docker
 
-## Overview
+**Source:** [microservice-ecommerce on GitHub](https://github.com/PaulBabatuyi/microservice-ecommerce)
 
-Full-stack microservice e-commerce platform built with React/React Native TSX frontend and Golang microservices backend.
+## Problem
 
-## Key Features
+Shopping, catalog, orders, and payment flows interact, but they have different responsibilities. This project explores how to separate them into services while giving clients one gateway.
 
-### Architecture
-- Designed modular microservices separating user management, product catalog, cart, orders, payments, and notifications
-- Built NGINX API Gateway for request routing, load balancing, and traffic management
-- **Reducing latency by up to 10%** under load
+## Approach
 
-### Integrations
-- Integrated **Stripe** for payment processing
-- Integrated **Twilio** for SMS and notification services
-- MongoDB & PostgreSQL for flexible persistent storage across services
+The repository describes an NGINX API gateway, service-specific development environments, containerized setup, and integrations for payment and notifications. The scope is an e-commerce learning and implementation project; see the repository for the current state of each service.
 
-### DevOps
-- Full Docker/Docker Compose containerization for all services
-- GitHub Actions CI/CD pipeline for automated testing and builds
-- Environment-based configurations for development, staging, and production
+## Inspect the implementation
+
+[Read the repository and setup guide](https://github.com/PaulBabatuyi/microservice-ecommerce#readme).

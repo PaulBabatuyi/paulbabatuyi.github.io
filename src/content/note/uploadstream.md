@@ -1,39 +1,27 @@
 ---
 title: UploadStream-gRPC
-description: High-Performance File Upload/Download Service with gRPC Streaming
+description: A Go and gRPC file transfer service using chunked streaming, PostgreSQL metadata, and user-owned file records.
 publishDate: "2025-12-14T11:23:00Z"
 ---
 
-**Tech Stack:** Golang, gRPC, PostgreSQL, Kubernetes, Prometheus, Protocol Buffers  
-**GitHub:** [UploadStream-gRPC](https://github.com/PaulBabatuyi/uploadstream-gRPC)
+**Stack:** Go, gRPC, Protocol Buffers, PostgreSQL, Buf
 
-## Overview
+**Source:** [UploadStream-gRPC on GitHub](https://github.com/PaulBabatuyi/UploadStream-gRPC)
 
-Production-ready file transfer service in Go leveraging gRPC streaming for efficient multi-GB file handling, capable of **10k+ daily uploads**.
+## Problem
 
-## Key Features
+Large files should move through a service without requiring the client or server to hold an entire transfer in memory. File metadata also needs to remain queryable separately from the file bytes.
 
-### High-Performance Streaming
-- gRPC client/server streaming for large file handling
-- Chunked bidirectional streaming (**64KB default chunks**)
-- Memory-efficient transfers without loading entire files
-- Resumable uploads and downloads
+## Approach
 
-### Data Management
-- PostgreSQL for **ACID-compliant metadata storage**
-- User ownership tracking and access control
-- Pagination support for file listings
-- Soft-delete with `deleted_at` timestamps
-- Filesystem abstraction for flexible storage backends
+The service uses client-streaming uploads and server-streaming downloads. The example client sends file data in chunks; the server stores file content through a storage interface and keeps metadata in PostgreSQL. Protocol Buffer definitions specify the API, while Buf supports schema tooling.
 
-### Validation & Tooling
-- proto-validate for input validation
-- Protocol Buffers managed with Buf toolchain
-- Makefile for build/test automation and database migrations
+The repository includes user-scoped file listings, pagination, soft deletion, input validation, migrations, and a sample client.
 
-### Cloud-Native & Observability
-- Kubernetes manifests for scalable deployment
-- Prometheus metrics and alerts for monitoring
-- Production-ready configuration
-- Modern Go practices (generics, gRPC ecosystem)
-- Cloud-native architecture and best practices
+## Inspect the implementation
+
+- [API schema](https://github.com/PaulBabatuyi/UploadStream-gRPC/tree/main/fileservice/v1)
+- [Service and storage code](https://github.com/PaulBabatuyi/UploadStream-gRPC/tree/main/internal)
+- [Setup and run instructions](https://github.com/PaulBabatuyi/UploadStream-gRPC#readme)
+
+This page describes the implementation. It does not claim measured traffic or a production deployment.

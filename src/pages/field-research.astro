@@ -1,0 +1,121 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "Agriculture & Field Data",
+		description:
+			"Paul Babatuyi's lowland rice research and sensor software for collecting and logging field data.",
+	}}
+>
+	<article class="research-page">
+		<p class="eyebrow">Agriculture / field data</p>
+		<h1>Applying software to lowland rice research</h1>
+		<p class="lead">
+			My degree in plant physiology and crop production gave me a field research problem. I used
+			software to support data collection for my study of lowland rice cultivars at FUNAAB.
+		</p>
+		<div class="facts">
+			<div><span>Research setting</span><strong>Lowland rice cultivars</strong></div><div>
+				<span>Software contribution</span><strong>Sensor data collection and logging</strong>
+			</div><div><span>Background</span><strong>B.Agric., FUNAAB</strong></div>
+		</div>
+		<section>
+			<h2>The connection</h2><p>
+				Field measurements become useful when they can be collected consistently and inspected
+				later. I built custom sensor software to collect and log field data for my research. This
+				project sits at the intersection of crop research, data handling, and practical software
+				development.
+			</p>
+		</section>
+		<section>
+			<h2>Field data workflow</h2><p>
+				The sensor software collected measurements and logged them for later review. The field study
+				and the software contribution are connected, but they answer different questions: one
+				examines rice cultivars, while the other helps preserve observations from the field.
+			</p>
+		</section>
+		<section>
+			<h2>Related work</h2><p>
+				The experience also informs how I approach other systems: define the question, make data
+				collection dependable, and explain what the evidence supports.
+			</p><a href="/about/">More about my background ↗</a>
+		</section>
+	</article>
+</PageLayout>
+
+<style>
+	.research-page {
+		max-width: 55rem;
+		padding-bottom: 5rem;
+	}
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		margin-bottom: 1rem;
+	}
+	h1 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: clamp(2.5rem, 5vw, 4.5rem);
+		letter-spacing: -0.05em;
+		line-height: 1.1;
+		font-weight: 750;
+	}
+	.lead {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.2rem;
+		line-height: 1.7;
+		margin: 2rem 0 3rem;
+		opacity: 0.85;
+	}
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		border-top: 1px solid currentColor;
+		border-bottom: 1px solid currentColor;
+		gap: 1rem;
+		padding: 1.5rem 0;
+		margin-bottom: 3rem;
+	}
+	.facts div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.facts span {
+		opacity: 0.65;
+		font-size: 0.75rem;
+	}
+	.facts strong {
+		font-size: 0.9rem;
+	}
+	section {
+		margin: 3rem 0;
+	}
+	h2 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.7rem;
+		font-weight: 700;
+		margin-bottom: 1rem;
+	}
+	section p {
+		line-height: 1.8;
+		opacity: 0.85;
+	}
+	a {
+		display: inline-block;
+		margin-top: 1.2rem;
+		color: var(--color-accent);
+		text-decoration: underline;
+	}
+	@media (max-width: 620px) {
+		.facts {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>

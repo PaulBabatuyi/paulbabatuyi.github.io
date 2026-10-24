@@ -1,0 +1,127 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "Security & AI Research",
+		description:
+			"Paul Babatuyi's authorized security research methods and hands-on AI security learning.",
+	}}
+>
+	<div class="research-page">
+		<p class="eyebrow">Security / AI</p>
+		<h1>Learning how systems fail, then testing carefully.</h1>
+		<p class="lead">
+			My research interests build on my software engineering work: understanding API behavior,
+			access controls, and the boundaries between user input and trusted systems.
+		</p>
+		<div class="research-grid">
+			<section>
+				<span>01 / Security</span><h2>API and access-control testing</h2><p>
+					I build tooling and use controlled role comparisons to investigate authorization behavior,
+					object access, and business logic in authorized environments. A test observation is a
+					lead; a finding requires a demonstrated effect and a clear permission contract.
+				</p><p>
+					Some research tooling and target details are private. I publish only material that is
+					appropriate to share.
+				</p>
+			</section>
+			<section id="ai-security">
+				<span>02 / AI</span><h2>Hands-on AI security learning</h2><p>
+					I'm working through the AI Red Team Academy modules and labs, with attention to the
+					behavior of applications that combine models, tools, retrieval, and external data. This is
+					ongoing learning and lab work.
+				</p><a href="https://github.com/PaulBabatuyi/airt" target="_blank" rel="noopener noreferrer"
+					>View my AIRT fork ↗</a
+				>
+			</section>
+		</div>
+		<section class="principle">
+			<h2>How I communicate research</h2><p>
+				I separate a hypothesis, an observed response, and a confirmed impact. That distinction
+				matters when describing both security testing and AI evaluations.
+			</p><a href="mailto:paulbabatuyi@gmail.com">Contact me about research ↗</a>
+		</section>
+	</div>
+</PageLayout>
+
+<style>
+	.research-page {
+		padding-bottom: 5rem;
+	}
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		margin-bottom: 1rem;
+	}
+	h1 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: clamp(2.5rem, 5vw, 4.5rem);
+		letter-spacing: -0.05em;
+		line-height: 1.1;
+		font-weight: 750;
+		max-width: 19ch;
+	}
+	.lead {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.2rem;
+		line-height: 1.7;
+		margin: 2rem 0 4rem;
+		max-width: 65ch;
+		opacity: 0.85;
+	}
+	.research-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+	.research-grid section {
+		border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+		padding: 2rem;
+	}
+	.research-grid span {
+		color: var(--color-accent);
+		font-size: 0.72rem;
+		font-weight: bold;
+		letter-spacing: 0.1em;
+	}
+	h2 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.7rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		margin: 1rem 0;
+	}
+	p:not(.eyebrow) {
+		line-height: 1.75;
+	}
+	.research-grid p {
+		margin-bottom: 1rem;
+		opacity: 0.82;
+	}
+	a {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	.principle {
+		max-width: 54rem;
+		padding: 3rem 0;
+	}
+	.principle p {
+		margin-bottom: 1rem;
+		opacity: 0.82;
+	}
+	@media (max-width: 620px) {
+		.research-grid {
+			grid-template-columns: 1fr;
+		}
+		.research-grid section {
+			padding: 1.4rem;
+		}
+	}
+</style>

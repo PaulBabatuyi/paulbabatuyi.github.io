@@ -21,7 +21,8 @@ interface Props {
 const { page } = Astro.props;
 
 const meta = {
-	description: "Personal projects showcasing microservices, gRPC, and full-stack development",
+	description:
+		"Software projects by Paul Babatuyi, including backend APIs, file transfer, and product workflows",
 	title: "Projects",
 };
 
@@ -43,20 +44,20 @@ const paginationProps = {
 
 <PageLayout meta={meta}>
 	<section>
-		<h1 class="title mb-12 flex items-center gap-3">
+		<h1 class="title mb-5 flex items-center gap-3">
 			Projects <a class="text-accent" href="/notes/rss.xml" target="_blank">
 				<span class="sr-only">RSS feed</span>
 				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
 			</a>
 		</h1>
-		<p class="mb-8 text-sm opacity-80">
-			Personal projects showcasing microservices, gRPC, real-time systems, and full-stack
-			development with Go and TypeScript.
+		<p class="mb-8 max-w-2xl leading-relaxed opacity-80">
+			A selection of software projects across APIs, data, and user workflows. Each page describes
+			the implementation and links to source where available.
 		</p>
-		<ul class="mt-6 space-y-8 text-start">
+		<ul class="mt-6 grid gap-5 text-start md:grid-cols-2">
 			{
 				page.data.map((note) => (
-					<li class="">
+					<li>
 						<Note note={note} as="h2" isPreview />
 					</li>
 				))
