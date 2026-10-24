@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { rehypeHeadingIds } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import vercel from "@astrojs/vercel";
 import tailwind from "@tailwindcss/vite";
 import { defineConfig, envField } from "astro/config";
 import expressiveCode from "astro-expressive-code";
@@ -18,13 +19,12 @@ import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* Add adm
 import { remarkGithubCard } from "./src/plugins/remark-github-card";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 import { expressiveCodeOptions, siteConfig } from "./src/site.config";
-import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
-	site: "http://localhost:4321",
-    output: "static", // or 'hybrid' if you want some static pages
-    adapter: vercel({}),
+	site: siteConfig.url,
+	output: "static", // or 'hybrid' if you want some static pages
+	adapter: vercel({}),
 	image: {
 		domains: ["webmention.io"],
 	},
@@ -38,7 +38,7 @@ export default defineConfig({
 			// See: https://github.com/alextim/astro-lib/blob/main/packages/astro-webmanifest/README.md
 			name: siteConfig.title,
 			short_name: "Paul Babatuyi", // optional
-			description:  "Software Engineer | Golang , Microservices",
+			description: siteConfig.description,
 			lang: siteConfig.lang,
 			icon: "public/icon.svg", // the source for generating favicon & icons
 			icons: [

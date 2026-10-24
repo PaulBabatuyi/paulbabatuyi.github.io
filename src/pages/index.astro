@@ -1,232 +1,448 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
-import PostPreview from "@/components/blog/PostPreview.astro";
-import Note from "@/components/note/Note.astro";
-import Experience from "@/components/experience/Experience.astro";
-import SocialList from "@/components/SocialList.astro";
-import { getAllPosts } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
-import { collectionDateSort } from "@/utils/date";
 
-// Posts
-const MAX_POSTS = 10;
-const allPosts = await getAllPosts();
-const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
-const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
-
-// Experience
-const allExperiences = await getCollection("experience");
-const sortedExperiences = allExperiences.sort((a, b) => {
-	const orderA = a.data.order ?? 999;
-	const orderB = b.data.order ?? 999;
-	return orderA - orderB;
-});
-const latestExperience = sortedExperiences[0];
-
-// Projects
-const MAX_NOTES = 3;
-const allNotes = await getCollection("note");
-const latestNotes = allNotes
-	.sort(collectionDateSort)
-	.slice(0, MAX_NOTES) as CollectionEntry<"note">[];
+const work = [
+	{
+		label: "Backend systems · Go / gRPC",
+		title: "UploadStream",
+		text: "A file transfer service that streams uploads and downloads in chunks, with PostgreSQL metadata and user-owned file records.",
+		path: "/notes/uploadstream/",
+		link: "https://github.com/PaulBabatuyi/UploadStream-gRPC",
+	},
+	{
+		label: "Product engineering · Go / PostgreSQL",
+		title: "BMG Inventory API",
+		text: "An inventory API with authentication, item workflows, file handling, validation, and a layered service structure.",
+		path: "/notes/bmg-backend/",
+		link: "https://github.com/PaulBabatuyi/BMG-Go-Backend",
+	},
+	{
+		label: "Mobile interface · React Native",
+		title: "CarDate",
+		text: "A vehicle browsing app with sign-in, car listings, profile navigation, and a detail view. The repository shows the interface and navigation code.",
+		path: "/notes/cardate/",
+		link: "https://github.com/PaulBabatuyi/CarDate",
+	},
+	{
+		label: "Field research · sensors / data",
+		title: "Rice field data collection",
+		text: "Sensor software used to collect and log field data for my lowland rice cultivar research at FUNAAB.",
+		path: "/field-research/",
+		link: null,
+	},
+];
 ---
 
-<PageLayout meta={{ title: "Home" }}>
-	<section>
-		<h1 class="title mb-4">Hi, I'm Paul Babatuyi</h1>
-
-		<h2 class="text-accent mb-6 text-2xl font-bold">
-			Software Engineer specializing in building scalable software services for web and mobile application.
-		</h2>
-
-		<p class="mb-4">
-			With 5+ years' experience building high-performance Go and TypeScript services using gRPC,
-			REST APIs, and GraphQL. I architect and deliver robust microservices and monolithic
-			applications for cloud-native environments.
-		</p>
-		<p class="mb-6">
-			I work across diverse domains including e-commerce, health services, logistics, and SaaS
-			platforms. Expert in Test-Driven Development (TDD), Domain-Driven Design, System Design & Architecture, API &
-			Database Design, security best practices, and comprehensive observability with metrics and
-			distributed tracing.
-		</p>
-
-		<div class="mb-6 flex flex-wrap items-center gap-4">
-			<a
-				class="bg-accent hover:bg-accent/90 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-colors"
-				href="https://drive.google.com/file/d/1BIfu8lktweJoo14p5w9eLw49eA7oS-la/view?usp=sharing"
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				Download CV
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-					<polyline points="7 10 12 15 17 10"></polyline>
-					<line x1="12" y1="15" x2="12" y2="3"></line>
-				</svg>
-			</a>
-		</div>
-
-		<SocialList />
-	</section>
-
-	<section class="mt-12">
-		<h2 class="title text-accent mb-6 text-xl">Tech Stack</h2>
-
-		<div class="space-y-6">
+<PageLayout
+	meta={{
+		title: "Home",
+		description:
+			"Paul Babatuyi — software engineer, technical product support professional, educator, and researcher working across software and agricultural data.",
+	}}
+>
+	<div class="portfolio-home">
+		<section class="hero" aria-labelledby="hero-title">
 			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Languages</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Go</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">TypeScript</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">JavaScript</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Python</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Bash</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
-					Frontend & Mobile
-				</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">React</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">React Native</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Backend & APIs</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">gRPC</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">REST API</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">GraphQL</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">WebSocket</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Gin</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Echo</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
-					Databases & Caching
-				</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">PostgreSQL</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">MySQL</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">MongoDB</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Redis</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Elasticsearch</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Security & Auth</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">OAuth2</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">JWT</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">DevOps & Cloud</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Docker</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kubernetes</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">AWS</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">GCP</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Terraform</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">GitHub Actions</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Nginx</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Linux</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
-					Messaging & Observability
-				</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Kafka</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Prometheus</span>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Grafana</span>
-				</div>
-			</div>
-
-			<div>
-				<h3 class="mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">Practices</h3>
-				<div class="flex flex-wrap gap-2">
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm"
-						>Test-Driven Development (TDD)</span
+				<p class="eyebrow"><span class="signal"></span> Paul Babatuyi · Lagos, Nigeria</p>
+				<h1 id="hero-title">
+					I build software, solve product problems, and make technology easier to use.
+				</h1>
+				<p class="intro">
+					I'm a software engineer with frontend and backend experience, alongside technical product
+					support and developer education. My work spans Go services, web and mobile interfaces, API
+					troubleshooting, cloud tooling, and clear technical writing.
+				</p>
+				<div class="hero-actions">
+					<a class="primary-action" href="#selected-work"
+						>Explore my work <span aria-hidden="true">↗</span></a
 					>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">Microservices Architecture</span
+					<a class="secondary-action" href="mailto:paulbabatuyi@gmail.com"
+						>Get in touch <span aria-hidden="true">↗</span></a
 					>
-					<span class="bg-accent/10 rounded-full px-4 py-2 text-sm">CI/CD</span>
 				</div>
 			</div>
-		</div>
-	</section>
-
-	{
-		latestExperience && (
-			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/experience/">Recent Experience</a>
-				</h2>
-
-				<div class="mt-3">
-					<Experience experience={latestExperience} as="h3" isPreview />
-				</div>
-				<span class="mt-4 block sm:text-end">
-					<a class="hover:text-link" href="/experience/">
-						View all experience <span aria-hidden="true">→</span>
-					</a>
-				</span>
-			</section>
-		)
-	}
-	{
-		latestNotes.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href="/notes/">Projects</a>
-				</h2>
-
-				<ul class="mt-3 space-y-6" role="list">
-					{latestNotes.map((note) => (
-						<li>
-							<Note note={note} as="h3" isPreview />
-						</li>
-					))}
-				</ul>
-				<span class="mt-4 block sm:text-end">
-					<a class="hover:text-link" href="/notes/">
-						View all projects <span aria-hidden="true">→</span>
-					</a>
-				</span>
-			</section>
-		)
-	}
-	<section class="mt-16">
-		<h2 class="title text-accent mb-6 text-xl"><a href="/posts/">Blogs</a></h2>
-		<ul class="space-y-4" role="list">
-			{
-				latestPosts.map((p) => (
-					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-						<PostPreview post={p} />
+			<aside class="hero-panel" aria-label="Areas of work">
+				<p class="panel-heading">Across the stack and beyond</p>
+				<ul>
+					<li>
+						<span>01</span><strong>Engineering</strong><small>Frontend, backend, cloud</small>
 					</li>
-				))
-			}
-		</ul>
-	</section>
+					<li>
+						<span>02</span><strong>Product support</strong><small
+							>Diagnosis, reliability, users</small
+						>
+					</li>
+					<li><span>03</span><strong>Education</strong><small>Writing and teaching</small></li>
+					<li><span>04</span><strong>Research</strong><small>Security, AI, field data</small></li>
+				</ul>
+			</aside>
+		</section>
+
+		<section class="section" id="selected-work" aria-labelledby="work-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">01 / Selected work</p><h2 id="work-title">
+						Problems, systems, and people
+					</h2>
+				</div><a href="/notes/">All software projects ↗</a>
+			</div>
+			<div class="work-grid">
+				{
+					work.map((item) => (
+						<article class="work-card">
+							<p class="card-label">{item.label}</p>
+							<h3>
+								<a href={item.path}>
+									{item.title} <span aria-hidden="true">↗</span>
+								</a>
+							</h3>
+							<p>{item.text}</p>
+							<div class="card-links">
+								<a href={item.path}>Read the case study</a>
+								{item.link && (
+									<a href={item.link} target="_blank" rel="noopener noreferrer">
+										Source code ↗
+									</a>
+								)}
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section two-up" aria-label="Support and published writing">
+			<div class="feature-panel">
+				<p class="eyebrow">02 / Product support</p>
+				<h2>From an issue report to a useful fix.</h2>
+				<p>
+					I investigate API, authentication, database, and service-health problems, connect
+					technical findings to user impact, and document steps that help teams and customers move
+					forward.
+				</p>
+				<a href="/experience/">Experience and support work ↗</a>
+			</div>
+			<div class="feature-panel feature-panel-accent">
+				<p class="eyebrow">03 / Published writing</p>
+				<h2>Explaining how the system works.</h2>
+				<p>
+					My freeCodeCamp tutorial builds a bank ledger in Go and PostgreSQL using double-entry
+					accounting, covering transactions, validation, and reconciliation.
+				</p>
+				<a
+					href="https://www.freecodecamp.org/news/build-a-bank-ledger-in-go-with-postgresql-using-the-double-entry-accounting-principle/"
+					target="_blank"
+					rel="noopener noreferrer">Read the freeCodeCamp article ↗</a
+				>
+			</div>
+		</section>
+
+		<section class="section exploration" aria-labelledby="exploration-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">04 / Exploration</p><h2 id="exploration-title">
+						Research across disciplines
+					</h2>
+				</div>
+			</div>
+			<div class="exploration-grid">
+				<article>
+					<span class="exploration-mark">S</span><div>
+						<h3>Security research</h3><p>
+							Building and reviewing tools for authorized API and access-control testing. Research
+							methods and verified findings are kept distinct.
+						</p><a href="/research/">Explore research ↗</a>
+					</div>
+				</article>
+				<article>
+					<span class="exploration-mark">A</span><div>
+						<h3>AI security learning</h3><p>
+							Working through hands-on AI red-teaming labs and studying how to evaluate
+							model-integrated applications.
+						</p><a href="/research/#ai-security">Explore learning work ↗</a>
+					</div>
+				</article>
+				<article>
+					<span class="exploration-mark">F</span><div>
+						<h3>Agriculture and sensors</h3><p>
+							Applying software to field data collection in lowland rice research, grounded in my
+							plant physiology and crop production background.
+						</p><a href="/field-research/">Explore field research ↗</a>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section class="closing">
+			<p class="eyebrow">Let's connect</p><h2>
+				Working on a product, technical support challenge, or research problem?
+			</h2><a class="primary-action" href="mailto:paulbabatuyi@gmail.com"
+				>Email Paul <span aria-hidden="true">↗</span></a
+			><div class="social-links">
+				<a href="https://github.com/PaulBabatuyi" target="_blank" rel="noopener noreferrer"
+					>GitHub ↗</a
+				><a href="https://linkedin.com/in/paulbabatuyi" target="_blank" rel="noopener noreferrer"
+					>LinkedIn ↗</a
+				><a href="/about/">More about me ↗</a>
+			</div>
+		</section>
+	</div>
 </PageLayout>
+
+<style>
+	.portfolio-home {
+		--line: color-mix(in srgb, currentColor 16%, transparent);
+	}
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		align-items: center;
+		padding: 1rem 0 5rem;
+	}
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		margin-bottom: 1.25rem;
+	}
+	.signal {
+		display: inline-block;
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+		margin-right: 0.5rem;
+	}
+	h1 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: clamp(2.8rem, 5.3vw, 5.5rem);
+		letter-spacing: -0.055em;
+		line-height: 1.06;
+		font-weight: 750;
+		max-width: 13ch;
+	}
+	.intro {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+		line-height: 1.65;
+		opacity: 0.82;
+		max-width: 61ch;
+		margin: 2rem 0;
+	}
+	.hero-actions,
+	.social-links,
+	.card-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.1rem;
+	}
+	.primary-action {
+		display: inline-flex;
+		align-items: center;
+		gap: 1rem;
+		background: var(--color-accent);
+		color: white;
+		padding: 0.9rem 1.25rem;
+		font-weight: 700;
+		border-radius: 0.2rem;
+		text-decoration: none;
+	}
+	.primary-action:hover {
+		filter: brightness(0.9);
+	}
+	.secondary-action,
+	.section-heading a,
+	.feature-panel a,
+	.exploration a,
+	.card-links a,
+	.social-links a {
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+	.hero-panel {
+		border: 1px solid var(--line);
+		padding: 1.7rem;
+		background: color-mix(in srgb, var(--color-global-text) 3%, var(--color-global-bg));
+	}
+	.panel-heading {
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		font-size: 0.7rem;
+		opacity: 0.65;
+		margin-bottom: 1.5rem;
+	}
+	.hero-panel li {
+		display: grid;
+		grid-template-columns: 2rem 1fr;
+		column-gap: 0.6rem;
+		border-top: 1px solid var(--line);
+		padding: 0.95rem 0;
+	}
+	.hero-panel li span {
+		color: var(--color-accent);
+		font-size: 0.75rem;
+		grid-row: span 2;
+	}
+	.hero-panel li strong {
+		font-size: 0.9rem;
+	}
+	.hero-panel li small {
+		opacity: 0.7;
+		margin-top: 0.2rem;
+	}
+	.section {
+		border-top: 1px solid var(--line);
+		padding: 4rem 0;
+	}
+	.section-heading {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: end;
+		gap: 1rem;
+		margin-bottom: 2rem;
+	}
+	.section-heading .eyebrow {
+		margin-bottom: 0.6rem;
+	}
+	h2 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: clamp(1.8rem, 3vw, 2.7rem);
+		letter-spacing: -0.035em;
+		line-height: 1.15;
+		font-weight: 700;
+	}
+	.work-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.work-card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--line);
+		padding: 1.5rem;
+		min-height: 20rem;
+		transition:
+			transform 0.2s,
+			border-color 0.2s;
+	}
+	.work-card:hover {
+		transform: translateY(-3px);
+		border-color: var(--color-accent);
+	}
+	.card-label {
+		color: var(--color-accent);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		margin-bottom: 2rem;
+	}
+	.work-card h3 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.5rem;
+		letter-spacing: -0.03em;
+		font-weight: 700;
+		margin-bottom: 0.9rem;
+	}
+	.work-card > p:not(.card-label) {
+		line-height: 1.65;
+		opacity: 0.78;
+	}
+	.card-links {
+		margin-top: auto;
+		padding-top: 2rem;
+		font-size: 0.78rem;
+	}
+	.two-up {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+	.feature-panel {
+		padding: 2rem;
+		border: 1px solid var(--line);
+	}
+	.feature-panel-accent {
+		background: color-mix(in srgb, var(--color-accent) 10%, var(--color-global-bg));
+	}
+	.feature-panel p:not(.eyebrow) {
+		line-height: 1.7;
+		opacity: 0.82;
+		margin: 1.2rem 0 2rem;
+		max-width: 54ch;
+	}
+	.exploration-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+	.exploration-grid article {
+		display: flex;
+		gap: 1rem;
+	}
+	.exploration-mark {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid var(--color-accent);
+		color: var(--color-accent);
+		font-weight: bold;
+	}
+	.exploration-grid h3 {
+		font-size: 1rem;
+		font-weight: 700;
+		margin-bottom: 0.6rem;
+	}
+	.exploration-grid p {
+		opacity: 0.75;
+		line-height: 1.65;
+		margin-bottom: 1rem;
+	}
+	.closing {
+		border-top: 1px solid var(--line);
+		padding: 4rem 0 6rem;
+	}
+	.closing h2 {
+		max-width: 22ch;
+		margin-bottom: 2rem;
+	}
+	.social-links {
+		margin-top: 2rem;
+	}
+	@media (max-width: 850px) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
+		.work-grid,
+		.exploration-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (max-width: 620px) {
+		.hero {
+			padding-bottom: 3rem;
+		}
+		.section {
+			padding: 3rem 0;
+		}
+		.work-grid,
+		.exploration-grid,
+		.two-up {
+			grid-template-columns: 1fr;
+		}
+		.work-card {
+			min-height: 0;
+		}
+		.hero-panel {
+			padding: 1.25rem;
+		}
+	}
+</style>

@@ -1,36 +1,25 @@
 ---
-title: BMG-Go-Backend
-description: Full Stack Inventory Management with React/React Native TSX and Golang backend
+title: BMG Inventory API
+description: A Go and PostgreSQL inventory API with authentication, item management, file workflows, and layered service code.
 publishDate: "2025-10-14T11:23:00Z"
 ---
 
-**Tech Stack:** React, React Native TSX, Golang, PostgreSQL, Docker  
-**GitHub:** [BMG-Go-Backend](https://github.com/PaulBabatuyi/BMG-Go-Backend)
+**Stack:** Go, Chi, PostgreSQL, sqlx, JWT
 
-## Overview
+**Source:** [BMG-Go-Backend on GitHub](https://github.com/PaulBabatuyi/BMG-Go-Backend)
 
-Full-stack inventory management system with React/React Native TSX frontend and Go backend, handling **20k+ daily operations**.
+## Problem
 
-## Key Features
+Inventory work crosses several concerns: identity, item changes, file handling, validation, and data persistence. Keeping those concerns separated makes it easier to understand and extend the API.
 
-### Backend Architecture
-- Developed RESTful API in Go powering React Native inventory app
-- Clean layered architecture: handlers → services → repositories → domain
-- Dependency injection pattern for testability and maintainability
+## Approach
 
-### Database & Data Layer
-- PostgreSQL integration via sqlx with repository pattern
-- Automated database migrations for schema versioning
-- Efficient data access patterns for high-volume operations
+The repository separates handlers, services, repositories, domain types, and DTOs. It includes authentication and authorization, inventory endpoints, file upload handling, input validation, middleware, and PostgreSQL migrations.
 
-### Security & Middleware
-- JWT-based authentication and authorization
-- CORS handling for cross-origin requests
-- Rate limiting to prevent abuse
-- Security best practices and hardening
+## Inspect the implementation
 
-### Features
-- Authentication and user management
-- Item/inventory CRUD operations
-- File upload handling
-- Dockerized for deployment
+- [Project structure and setup](https://github.com/PaulBabatuyi/BMG-Go-Backend#readme)
+- [API handlers](https://github.com/PaulBabatuyi/BMG-Go-Backend/tree/main/internal/handler)
+- [Service layer](https://github.com/PaulBabatuyi/BMG-Go-Backend/tree/main/internal/service)
+
+This case study describes the repository's capabilities without treating a development project as measured production traffic.

@@ -1,38 +1,21 @@
 ---
 title: RealTimeChat-gRPC
-description: Real-Time 1-on-1 Chat API with gRPC Bidirectional Streaming
+description: An exploration of bidirectional gRPC streaming for one-to-one messaging and persistent chat data.
 publishDate: "2025-11-14T11:23:00Z"
 ---
 
-**Tech Stack:** Golang, gRPC, MongoDB, Docker, Protocol Buffers  
-**GitHub:** [RealTimeChat-gRPC](https://github.com/PaulBabatuyi/reaTimeChat-gRPC)
+**Stack:** Go, gRPC, Protocol Buffers, MongoDB
 
-## Overview
+**Source:** [RealTimeChat-gRPC on GitHub](https://github.com/PaulBabatuyi/reaTimeChat-gRPC)
 
-Production-ready real-time chat service built with Go and gRPC bidirectional streaming for low-latency 1-on-1 messaging.
+## Problem
 
-## Key Features
+A chat service needs to exchange messages in both directions while retaining conversation data and identifying the participants in each exchange.
 
-### Real-Time Communication
-- Built scalable, low-latency chat service using **gRPC bidirectional streaming**
-- Persistent real-time messaging with connection management
-- Efficient message delivery and acknowledgment
+## Approach
 
-### Data Persistence
-- MongoDB persistence layer with optimized indexes
-- Efficient message storage and retrieval patterns
-- Modular repository pattern for clean architecture
+This project explores a bidirectional gRPC stream for one-to-one messaging, with MongoDB as a persistence layer. The project is an opportunity to work through stream lifecycle, message delivery, and separation of transport and data concerns.
 
-### Security & Middleware
-- gRPC interceptors for authentication and authorization
-- Rate limiting to prevent abuse
-- JWT secret rotation for enhanced security
-- **TLS/mTLS encryption** for secure communication
-- Protocol Buffers managed with Buf toolchain
+## Inspect the implementation
 
-### DevOps & Testing
-- Containerized with Docker Compose (including MongoDB)
-- Comprehensive unit and integration tests following **TDD practices**
-- GitHub Actions CI/CD pipeline
-- Production-ready deployment configuration
-
+The [repository](https://github.com/PaulBabatuyi/reaTimeChat-gRPC) is the source of truth for its current code and setup. I have not attached throughput or deployment claims to this case study.

@@ -1,130 +1,149 @@
 ---
 import PageLayout from "@/layouts/Base.astro";
-import { Icon } from "astro-icon/components";
-
-const meta = {
-	description:
-		"Software Engineer with 5+ years building scalable backend systems with Go, TypeScript, and cloud technologies",
-	title: "About Me",
-};
-
-const socialLinks: {
-	friendlyName: string;
-	isWebmention?: boolean;
-	link: string;
-	name: string;
-}[] = [
-	{
-		friendlyName: "Email",
-		link: "mailto:paulbabatuyi@gmail.com",
-		name: "mdi:email",
-	},
-	{
-		friendlyName: "Github",
-		link: "https://github.com/paulbabatuyi",
-		name: "mdi:github",
-	},
-	{
-		friendlyName: "LinkedIn",
-		link: "https://linkedin.com/in/paulbabatuyi",
-		name: "mdi:linkedin",
-	},
-	{
-		friendlyName: "X",
-		link: "https://x.com/paulbabatuyi",
-		name: "mdi:twitter",
-	},
-	{
-		friendlyName: "Dev.to",
-		link: "https://dev.to/paulbabatuyi",
-		name: "mdi:medium",
-	},
-];
 ---
 
-<PageLayout meta={meta}>
-	<h1 class="title mb-6">About Me</h1>
-	<div class="prose prose-sm prose-cactus max-w-none">
-		<p>
-			Hi, I'm Paul Babatuyi, a Software Engineer with a passion for building robust, scalable
-			systems that solve real-world problems. With 5+ years of hands-on experience, I architect and
-			develop high-performance backend services using Go and TypeScript, specializing in gRPC, REST
-			APIs, and GraphQL for cloud-native applications.
+<PageLayout
+	meta={{
+		title: "About",
+		description:
+			"About Paul Babatuyi: software engineering, technical product support, teaching, security research, and agricultural field data.",
+	}}
+>
+	<div class="about-page">
+		<p class="eyebrow">About / Paul Babatuyi</p>
+		<h1>Engineering, support, and curiosity about how systems behave.</h1>
+		<p class="lead">
+			I'm a software engineer based in Lagos, Nigeria. I build frontend and backend software,
+			investigate product problems, and explain technical ideas to users and learners.
 		</p>
-
-		<p>
-			I thrive in the intersection of technical excellence and practical problem-solving. Whether
-			it's designing microservices architectures, optimizing database performance, or implementing
-			comprehensive observability solutions, I focus on delivering systems that are not just
-			functional, but maintainable and scalable.
-		</p>
-
-		<h3 class="title mt-8 mb-4">What I Do</h3>
-		<ul class="list-inside list-disc space-y-2" role="list">
-			<li>
-				<strong>Backend Engineering:</strong> Design and build scalable microservices and APIs using Go,
-				TypeScript, gRPC, and GraphQL
-			</li>
-			<li>
-				<strong>System Architecture:</strong> Design distributed systems with focus on performance, reliability,
-				and maintainability
-			</li>
-			<li>
-				<strong>Database Design:</strong> Architect and optimize relational (PostgreSQL, MySQL) and NoSQL
-				(MongoDB, Redis) databases
-			</li>
-			<li>
-				<strong>DevOps & Cloud:</strong> Deploy and manage applications on AWS and GCP using Docker, Kubernetes,
-				and Terraform
-			</li>
-			<li>
-				<strong>Observability:</strong> Implement monitoring, metrics, and distributed tracing with Prometheus,
-				Grafana, and OpenTelemetry
-			</li>
-		</ul>
-
-		<h3 class="title mt-8 mb-4">Experience Across Domains</h3>
-		<p>
-			I've delivered solutions across diverse industries including e-commerce platforms, healthcare
-			services, logistics systems, and SaaS applications. This cross-domain experience helps me
-			understand different business contexts and deliver tailored technical solutions.
-		</p>
-
-		<h3 class="title mt-8 mb-4">Certifications</h3>
-		<ul class="list-inside list-disc space-y-2" role="list">
-			<li>
-				<strong>Google Developer Student Club Lead</strong> (2023-2024)
-				<a
-					class="bg-accent/10 hover:bg-accent/20 ml-2 inline-block rounded-full px-3 py-1 text-xs transition-colors"
-					href="/Babatuyi_Paul_GDSC_2023-24_Certificate.pdf"
-					download>Download Certificate</a
-				>
-			</li>
-			<li><strong>Microsoft Student Ambassador</strong> (2021-2022)</li>
-		</ul>
-
-		<h3 class="title mt-8 mb-4">Let's Connect</h3>
-		<p class="mb-4">
-			I'm always interested in collaborating on interesting projects, discussing technical
-			challenges, or exploring new opportunities. Feel free to reach out!
-		</p>
-
-		<ul class="flex flex-1 items-center gap-x-4 sm:flex-initial">
-			{
-				socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
-					<li class="flex">
-						<a
-							class="hover:text-link inline-block transition-transform hover:scale-110"
-							href={link}
-							rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
-							target="_blank"
-						>
-							<Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
-							<span class="sr-only">{friendlyName}</span>
-						</a>
-					</li>
-				))
-			}
-		</ul>
+		<div class="about-grid">
+			<section>
+				<h2>Build</h2><p>
+					My work includes Go and TypeScript services, REST and gRPC APIs, PostgreSQL and Redis, and
+					web and mobile interfaces. I care about reliable behavior, clear boundaries, and the
+					experience on the other side of an API.
+				</p>
+			</section>
+			<section>
+				<h2>Support</h2><p>
+					I use logs, metrics, API inspection, and database investigation to understand faults. Good
+					support also means explaining impact, documenting a workaround, verifying a fix, and
+					keeping people informed.
+				</p>
+			</section>
+			<section>
+				<h2>Teach</h2><p>
+					During national service, I taught computer science and web development at Golden Gate B&G
+					School. I also write for developers, including a published <a
+						href="https://www.freecodecamp.org/news/build-a-bank-ledger-in-go-with-postgresql-using-the-double-entry-accounting-principle/"
+						>freeCodeCamp tutorial on a Go and PostgreSQL bank ledger</a
+					>.
+				</p>
+			</section>
+			<section>
+				<h2>Investigate</h2><p>
+					My security work focuses on authorized testing of APIs and access controls. I'm studying
+					AI security through hands-on labs. I describe methods and learning openly while reserving
+					findings for cases that are verified and appropriate to publish.
+				</p>
+			</section>
+		</div>
+		<section class="field-note">
+			<p class="eyebrow">An unusual connection</p><h2>Software in the field</h2><p>
+				I studied plant physiology and crop production at the Federal University of Agriculture,
+				Abeokuta. For my lowland rice cultivar research, I built sensor software to collect and log
+				field data. That work connects my interest in agriculture with practical data collection and
+				software development.
+			</p><a href="/field-research/">Read about the field research ↗</a>
+		</section>
+		<section class="next-links">
+			<h2>Explore the work</h2><div>
+				<a href="/notes/">Software projects ↗</a><a href="/experience/">Experience ↗</a><a
+					href="/research/">Security and AI ↗</a
+				><a href="mailto:paulbabatuyi@gmail.com">Email me ↗</a>
+			</div>
+		</section>
 	</div>
 </PageLayout>
+
+<style>
+	.about-page {
+		max-width: 64rem;
+		padding-bottom: 5rem;
+	}
+	.eyebrow {
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		margin-bottom: 1rem;
+	}
+	h1 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: clamp(2.6rem, 5vw, 4.8rem);
+		letter-spacing: -0.05em;
+		line-height: 1.08;
+		font-weight: 750;
+		max-width: 18ch;
+	}
+	.lead {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.2rem;
+		line-height: 1.7;
+		max-width: 64ch;
+		opacity: 0.85;
+		margin: 2rem 0 4rem;
+	}
+	.about-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+		margin: 0 0 4rem;
+	}
+	.about-grid section {
+		border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		padding-top: 1.3rem;
+	}
+	h2 {
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1.7rem;
+		letter-spacing: -0.03em;
+		font-weight: 700;
+		margin-bottom: 1rem;
+	}
+	p:not(.eyebrow) {
+		line-height: 1.75;
+		opacity: 0.83;
+	}
+	a {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+	.field-note {
+		padding: 2.4rem;
+		background: color-mix(in srgb, var(--color-accent) 9%, var(--color-global-bg));
+	}
+	.field-note p:not(.eyebrow) {
+		max-width: 72ch;
+		margin-bottom: 1.4rem;
+	}
+	.next-links {
+		padding-top: 4rem;
+	}
+	.next-links div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+	}
+	@media (max-width: 620px) {
+		.about-grid {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+		.field-note {
+			padding: 1.4rem;
+		}
+	}
+</style>
