@@ -123,6 +123,22 @@ const work = [
 				<a href="/experience/">Experience and support work ↗</a>
 			</div>
 			<div class="feature-panel feature-panel-accent">
+				<a
+					class="writing-image-link"
+					href="https://www.freecodecamp.org/news/build-a-bank-ledger-in-go-with-postgresql-using-the-double-entry-accounting-principle/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Read my bank ledger article on freeCodeCamp"
+				>
+					<img
+						src="/images/freecodecamp-bank-ledger.png"
+						alt="Cover of Paul Babatuyi's freeCodeCamp article about a Go and PostgreSQL double-entry bank ledger"
+						width="1920"
+						height="1080"
+						loading="lazy"
+						decoding="async"
+					/>
+				</a>
 				<p class="eyebrow">03 / Published writing</p>
 				<h2>Explaining how the system works.</h2>
 				<p>
@@ -370,6 +386,16 @@ const work = [
 	}
 	.feature-panel-accent {
 		background: color-mix(in srgb, var(--color-accent) 10%, var(--color-global-bg));
+	}
+	.writing-image-link {
+		display: block;
+		margin-bottom: 1.5rem;
+	}
+	.writing-image-link img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--line);
 	}
 	.feature-panel p:not(.eyebrow) {
 		line-height: 1.7;
