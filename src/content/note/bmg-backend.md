@@ -1,10 +1,12 @@
 ---
 title: BMG Inventory API
-description: A Go and PostgreSQL inventory API with authentication, item management, file workflows, and layered service code.
+description: An inventory system examining domain boundaries, access control, validation, persistence, and change-friendly architecture.
 publishDate: "2025-10-14T11:23:00Z"
 ---
 
-**Stack:** Go, Chi, PostgreSQL, sqlx, JWT
+**Design focus:** separation of concerns, domain invariants, authorization, data ownership, maintainability
+
+**Implementation tools:** Go, Chi, PostgreSQL, sqlx, JWT
 
 **Source:** [BMG-Go-Backend on GitHub](https://github.com/PaulBabatuyi/BMG-Go-Backend)
 
@@ -12,9 +14,9 @@ publishDate: "2025-10-14T11:23:00Z"
 
 Inventory work crosses several concerns: identity, item changes, file handling, validation, and data persistence. Keeping those concerns separated makes it easier to understand and extend the API.
 
-## Approach
+## Architecture and trade-offs
 
-The repository separates handlers, services, repositories, domain types, and DTOs. It includes authentication and authorization, inventory endpoints, file upload handling, input validation, middleware, and PostgreSQL migrations.
+The design keeps transport responsibilities, domain decisions, and persistence separate. This helps localize change, although more layers also mean more interfaces to maintain. The repository separates handlers, services, repositories, domain types, and DTOs. It includes authentication and authorization, inventory endpoints, file upload handling, input validation, middleware, and PostgreSQL migrations.
 
 ## Inspect the implementation
 
