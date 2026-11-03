@@ -4,124 +4,130 @@ import PageLayout from "@/layouts/Base.astro";
 
 <PageLayout
 	meta={{
-		title: "Security & AI Research",
+		title: "Security Research",
 		description:
-			"Paul Babatuyi's authorized security research methods and hands-on AI security learning.",
+			"Security research across client applications, APIs, cloud and infrastructure boundaries, and AI-integrated systems, with evidence-led testing.",
 	}}
 >
 	<div class="research-page">
-		<p class="eyebrow">Security / AI</p>
-		<h1>Learning how systems fail, then testing carefully.</h1>
+		<p class="eyebrow">Security research / trust boundaries</p>
+		<h1>Security is a system property, not a single tool or model.</h1>
 		<p class="lead">
-			My research interests build on my software engineering work: understanding API behavior,
-			access controls, and the boundaries between user input and trusted systems.
+			I study how client applications, server-side services, data stores, infrastructure, and
+			AI-integrated workflows enforce trust. My approach is to define the intended permission
+			contract, reproduce behavior in authorized environments, and distinguish observations
+			from demonstrated security impact.
 		</p>
-		<div class="research-grid">
-			<section>
-				<span>01 / Security</span><h2>API and access-control testing</h2><p>
-					I build tooling and use controlled role comparisons to investigate authorization behavior,
-					object access, and business logic in authorized environments. A test observation is a
-					lead; a finding requires a demonstrated effect and a clear permission contract.
-				</p><p>
-					Some research tooling and target details are private. I publish only material that is
-					appropriate to share.
-				</p>
-			</section>
-			<section id="ai-security">
-				<span>02 / AI</span><h2>Hands-on AI security learning</h2><p>
-					I'm working through the AI Red Team Academy modules and labs, with attention to the
-					behavior of applications that combine models, tools, retrieval, and external data. This is
-					ongoing learning and lab work.
-				</p><a href="https://github.com/PaulBabatuyi/airt" target="_blank" rel="noopener noreferrer"
-					>View my AIRT fork ↗</a
-				>
-			</section>
-		</div>
+
+		<section aria-labelledby="security-surfaces">
+			<h2 id="security-surfaces" class="section-title">Security across the stack</h2>
+			<div class="research-grid">
+				<article>
+					<span>01 / Client</span>
+					<h3>Browser and application security</h3>
+					<p>
+						I examine how authentication state, session handling, untrusted input, and the
+						client-to-server boundary can affect user-facing applications. Client checks
+						should improve usability, not substitute for server-side authorization.
+					</p>
+				</article>
+				<article>
+					<span>02 / Server</span>
+					<h3>APIs, identity, and business logic</h3>
+					<p>
+						Access control, cross-tenant isolation, object ownership, and state-changing
+						workflows are central to my authorized API testing. I compare actors and
+						permissions, then verify outcomes at the service or data boundary.
+					</p>
+				</article>
+				<article>
+					<span>03 / Infrastructure</span>
+					<h3>Cloud and deployment boundaries</h3>
+					<p>
+						My infrastructure security interests include service identity, credentials,
+						container boundaries, configuration, logging, and least privilege. I treat
+						deployment architecture and operational controls as part of the threat model,
+						without presenting exploratory work as a completed cloud assessment.
+					</p>
+				</article>
+				<article id="ai-security">
+					<span>04 / AI-integrated systems</span>
+					<h3>Models, retrieval, agents, and tools</h3>
+					<p>
+						I'm building hands-on AI red-teaming labs covering prompt injection, retrieval
+						boundaries, model extraction, tool authorization, agent protocols, and supply
+						chain trust. The focus is on applications and durable effects, not whether a
+						model merely produces an unsafe-looking answer.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="method" aria-labelledby="method-title">
+			<p class="eyebrow">Research method</p>
+			<h2 id="method-title">From hypothesis to verified effect</h2>
+			<ol class="method-grid">
+				<li><strong>Define the boundary</strong><p>Who or what is allowed to read, write, approve, or invoke a capability?</p></li>
+				<li><strong>Reproduce safely</strong><p>Use controlled identities, fixtures, and authorized test environments.</p></li>
+				<li><strong>Verify impact</strong><p>Inspect HTTP responses, logs, and persistent state rather than relying on output text alone.</p></li>
+				<li><strong>Retest controls</strong><p>Compare vulnerable and hardened behavior, preserve evidence, and document limitations.</p></li>
+			</ol>
+		</section>
+
+		<section class="lab-note" aria-labelledby="lab-title">
+			<p class="eyebrow">Selected practice / controlled lab</p>
+			<h2 id="lab-title">Testing an AI-assisted workflow as a security boundary</h2>
+			<p>
+				One strand of my private AI red-team lab work tests whether model-generated proposals
+				can cross an application's authorization boundary. I use separate test actors,
+				deliberately vulnerable and hardened policies, HTTP evidence, and persistent-state
+				checks to distinguish a misleading response from an unauthorized committed effect.
+			</p>
+			<p>
+				The labs are controlled exercises, not claims of compromise against third-party
+				systems. Some implementation details and evaluation fixtures remain private while
+				the work is being completed and reviewed.
+			</p>
+			<p>
+				For earlier learning material, see my
+				<a href="https://github.com/PaulBabatuyi/airt" target="_blank" rel="noopener noreferrer">public AIRT fork</a>;
+				my more advanced lab implementation is maintained separately.
+			</p>
+		</section>
+
 		<section class="principle">
-			<h2>How I communicate research</h2><p>
-				I separate a hypothesis, an observed response, and a confirmed impact. That distinction
-				matters when describing both security testing and AI evaluations.
-			</p><a href="mailto:paulbabatuyi@gmail.com">Contact me about research ↗</a>
+			<h2>Security evidence over labels</h2>
+			<p>
+				A test result is only as meaningful as the scope, authorization policy, and observed
+				effect behind it. I document uncertainty, prioritize defensible findings, and avoid
+				publishing sensitive details from private work.
+			</p>
+			<a href="mailto:paulbabatuyi@gmail.com?subject=Security%20research%20enquiry">Discuss security research ↗</a>
 		</section>
 	</div>
 </PageLayout>
 
 <style>
-	.research-page {
-		padding-bottom: 5rem;
-	}
-	.eyebrow {
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		font-size: 0.72rem;
-		font-weight: 700;
-		color: var(--color-accent);
-		margin-bottom: 1rem;
-	}
-	h1 {
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: clamp(2.5rem, 5vw, 4.5rem);
-		letter-spacing: -0.05em;
-		line-height: 1.1;
-		font-weight: 750;
-		max-width: 19ch;
-	}
-	.lead {
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: 1.2rem;
-		line-height: 1.7;
-		margin: 2rem 0 4rem;
-		max-width: 65ch;
-		opacity: 0.85;
-	}
-	.research-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1rem;
-	}
-	.research-grid section {
-		border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-		padding: 2rem;
-	}
-	.research-grid span {
-		color: var(--color-accent);
-		font-size: 0.72rem;
-		font-weight: bold;
-		letter-spacing: 0.1em;
-	}
-	h2 {
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: 1.7rem;
-		font-weight: 700;
-		letter-spacing: -0.03em;
-		margin: 1rem 0;
-	}
-	p:not(.eyebrow) {
-		line-height: 1.75;
-	}
-	.research-grid p {
-		margin-bottom: 1rem;
-		opacity: 0.82;
-	}
-	a {
-		color: var(--color-accent);
-		text-decoration: underline;
-		text-underline-offset: 0.25em;
-	}
-	.principle {
-		max-width: 54rem;
-		padding: 3rem 0;
-	}
-	.principle p {
-		margin-bottom: 1rem;
-		opacity: 0.82;
-	}
-	@media (max-width: 620px) {
-		.research-grid {
-			grid-template-columns: 1fr;
-		}
-		.research-grid section {
-			padding: 1.4rem;
-		}
-	}
+	.research-page { padding-bottom: 5rem; }
+	.eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: .72rem; font-weight: 700; color: var(--color-accent); margin-bottom: 1rem; }
+	h1 { font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -.05em; line-height: 1.1; font-weight: 750; max-width: 21ch; }
+	.lead { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 1.15rem; line-height: 1.75; margin: 2rem 0 4rem; max-width: 70ch; opacity: .85; }
+	.section-title { margin-bottom: 1.5rem; }
+	.research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+	.research-grid article { border: 1px solid color-mix(in srgb, currentColor 18%, transparent); padding: 2rem; }
+	.research-grid span { color: var(--color-accent); font-size: .72rem; font-weight: 700; letter-spacing: .1em; }
+	h2 { font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; letter-spacing: -.03em; }
+	h3 { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; margin: 1rem 0; }
+	p { line-height: 1.75; }
+	.research-grid p, .method p, .lab-note p, .principle p { opacity: .83; }
+	.method, .lab-note, .principle { margin-top: 4rem; }
+	.method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; list-style: none; counter-reset: steps; }
+	.method-grid li { counter-increment: steps; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); padding-top: 1.2rem; }
+	.method-grid li::before { content: "0" counter(steps); display: block; color: var(--color-accent); font-size: .75rem; margin-bottom: .5rem; }
+	.method-grid p { margin-top: .5rem; }
+	.lab-note { padding: 2rem; background: color-mix(in srgb, var(--color-accent) 8%, var(--color-global-bg)); }
+	.lab-note p { margin-top: 1rem; max-width: 76ch; }
+	.principle p { margin: 1rem 0; max-width: 72ch; }
+	a { color: var(--color-accent); text-decoration: underline; text-underline-offset: .25em; }
+	@media(max-width: 620px) { .research-grid, .method-grid { grid-template-columns: 1fr; } .research-grid article, .lab-note { padding: 1.35rem; } }
 </style>

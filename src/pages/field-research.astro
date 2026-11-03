@@ -4,118 +4,118 @@ import PageLayout from "@/layouts/Base.astro";
 
 <PageLayout
 	meta={{
-		title: "Agriculture & Field Data",
+		title: "Agricultural Data & IoT",
 		description:
-			"Paul Babatuyi's lowland rice research and sensor software for collecting and logging field data.",
+			"How research questions in lowland rice cultivation inform sensor-assisted observation, data collection, and careful software design.",
 	}}
 >
-	<article class="research-page">
-		<p class="eyebrow">Agriculture / field data</p>
-		<h1>Applying software to lowland rice research</h1>
+	<article class="field-page">
+		<p class="eyebrow">Agriculture / sensors / data systems</p>
+		<h1>Connecting field research to reliable data collection.</h1>
 		<p class="lead">
-			My degree in plant physiology and crop production gave me a field research problem. I used
-			software to support data collection for my study of lowland rice cultivars at FUNAAB.
+			My crop production and plant physiology background shapes how I think about technology:
+			start with the research question, understand the environment, and build a dependable way
+			to capture observations. I developed sensor software for collecting and logging field
+			data alongside my lowland rice research at FUNAAB.
 		</p>
-		<div class="facts">
-			<div><span>Research setting</span><strong>Lowland rice cultivars</strong></div><div>
-				<span>Software contribution</span><strong>Sensor data collection and logging</strong>
-			</div><div><span>Background</span><strong>B.Agric., FUNAAB</strong></div>
+
+		<div class="facts" aria-label="Project facts">
+			<div><span>Domain</span><strong>Lowland rice research</strong></div>
+			<div><span>Software contribution</span><strong>Sensor-assisted collection and logging</strong></div>
+			<div><span>Discipline</span><strong>Crop production / plant physiology</strong></div>
 		</div>
+
 		<section>
-			<h2>The connection</h2><p>
-				Field measurements become useful when they can be collected consistently and inspected
-				later. I built custom sensor software to collect and log field data for my research. This
-				project sits at the intersection of crop research, data handling, and practical software
-				development.
+			<p class="eyebrow">The problem</p>
+			<h2>Observations are only useful when their context survives.</h2>
+			<p>
+				Field measurements need enough context to be interpreted later. The engineering
+				questions are about capturing readings consistently, preserving observation
+				metadata, handling missing or suspect readings, and making the records available
+				for research review. These are the same data-quality concerns that arise in
+				many software and analytics systems.
 			</p>
 		</section>
+
 		<section>
-			<h2>Field data workflow</h2><p>
-				The sensor software collected measurements and logged them for later review. The field study
-				and the software contribution are connected, but they answer different questions: one
-				examines rice cultivars, while the other helps preserve observations from the field.
+			<p class="eyebrow">Data journey</p>
+			<h2>From measurement to an inspectable record</h2>
+			<ol class="workflow">
+				<li><strong>Observe</strong><span>Collect measurements through the sensor software.</span></li>
+				<li><strong>Record</strong><span>Log observations for later inspection and comparison.</span></li>
+				<li><strong>Review</strong><span>Interpret the logged information in the context of the field study.</span></li>
+			</ol>
+			<p class="scope">
+				This is a conceptual representation of the documented workflow, not a verified
+				hardware wiring diagram or a claim about a particular cloud, wireless protocol,
+				sampling rate, or database.
 			</p>
 		</section>
+
 		<section>
-			<h2>Related work</h2><p>
-				The experience also informs how I approach other systems: define the question, make data
-				collection dependable, and explain what the evidence supports.
-			</p><a href="/about/">More about my background ↗</a>
+			<p class="eyebrow">Research and software are related, but distinct</p>
+			<h2>Two questions, two kinds of evidence</h2>
+			<div class="split">
+				<div>
+					<h3>Crop research</h3>
+					<p>
+						My undergraduate work investigated lowland rice cultivars and their
+						responses under the study's treatment conditions. Research conclusions
+						depend on the experimental design, recorded measurements, and statistical
+						evidence, not on the existence of a sensor.
+					</p>
+				</div>
+				<div>
+					<h3>Software engineering</h3>
+					<p>
+						The sensor software addresses collection and logging. Reliability here
+						means knowing what was recorded and what cannot be inferred from it.
+						Data quality, provenance, and the ability to inspect a record matter
+						more than a list of hardware or programming languages.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="evidence">
+			<h2>Evidence and scope</h2>
+			<p>
+				The published case study establishes the research setting and the sensor-logging
+				contribution. Hardware models, firmware, sample data, validation results, and
+				deployment topology have not yet been documented publicly, so I do not invent
+				those specifications or claim measured system performance.
+			</p>
+			<p>
+				For the broader professional context, see <a href="/about/">About</a> and
+				<a href="/notes/">other systems work</a>.
+			</p>
 		</section>
 	</article>
 </PageLayout>
 
 <style>
-	.research-page {
-		max-width: 55rem;
-		padding-bottom: 5rem;
-	}
-	.eyebrow {
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		font-size: 0.72rem;
-		font-weight: 700;
-		color: var(--color-accent);
-		margin-bottom: 1rem;
-	}
-	h1 {
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: clamp(2.5rem, 5vw, 4.5rem);
-		letter-spacing: -0.05em;
-		line-height: 1.1;
-		font-weight: 750;
-	}
-	.lead {
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: 1.2rem;
-		line-height: 1.7;
-		margin: 2rem 0 3rem;
-		opacity: 0.85;
-	}
-	.facts {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		border-top: 1px solid currentColor;
-		border-bottom: 1px solid currentColor;
-		gap: 1rem;
-		padding: 1.5rem 0;
-		margin-bottom: 3rem;
-	}
-	.facts div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-	.facts span {
-		opacity: 0.65;
-		font-size: 0.75rem;
-	}
-	.facts strong {
-		font-size: 0.9rem;
-	}
-	section {
-		margin: 3rem 0;
-	}
-	h2 {
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: 1.7rem;
-		font-weight: 700;
-		margin-bottom: 1rem;
-	}
-	section p {
-		line-height: 1.8;
-		opacity: 0.85;
-	}
-	a {
-		display: inline-block;
-		margin-top: 1.2rem;
-		color: var(--color-accent);
-		text-decoration: underline;
-	}
-	@media (max-width: 620px) {
-		.facts {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
-		}
-	}
+	.field-page { max-width: 65rem; padding-bottom: 5rem; }
+	.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; color: var(--color-accent); margin-bottom: 1rem; }
+	h1 { font-family: ui-sans-serif, system-ui, sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -.05em; line-height: 1.08; font-weight: 750; max-width: 20ch; }
+	.lead { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 1.17rem; line-height: 1.75; margin: 2rem 0 3rem; max-width: 70ch; opacity: .85; }
+	.facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; border-block: 1px solid color-mix(in srgb,currentColor 25%,transparent); padding: 1.5rem 0; }
+	.facts div { display: flex; flex-direction: column; gap: .55rem; }
+	.facts span { opacity: .65; font-size: .75rem; }
+	.facts strong { font-size: .93rem; }
+	section { margin-top: 4rem; }
+	h2 { font-family: ui-sans-serif,system-ui,sans-serif; font-size: clamp(1.6rem,3vw,2rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -.03em; }
+	h3 { font-weight: 700; font-size: 1.12rem; margin-bottom: .7rem; }
+	section p { line-height: 1.8; opacity: .83; max-width: 74ch; }
+	.workflow { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin: 1.7rem 0; counter-reset: observation; }
+	.workflow li { counter-increment: observation; border: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding: 1.3rem; min-height: 10rem; }
+	.workflow li::before { content: "0" counter(observation); display: block; color: var(--color-accent); margin-bottom: 1rem; font-weight: 700; }
+	.workflow strong, .workflow span { display: block; }
+	.workflow span { margin-top: .6rem; line-height: 1.6; opacity: .75; }
+	.scope { font-size: .84rem; }
+	.split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+	.split > div { border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top: 1.3rem; }
+	.evidence { padding: 2rem; background: color-mix(in srgb,var(--color-accent) 8%,var(--color-global-bg)); }
+	.evidence p + p { margin-top: 1rem; }
+	a { color: var(--color-accent); text-decoration: underline; }
+	@media(max-width: 700px) { .facts,.workflow,.split { grid-template-columns: 1fr; } .workflow li { min-height: 0; } .evidence { padding: 1.3rem; } }
 </style>

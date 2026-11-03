@@ -1,0 +1,135 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "Product Support & Quality Engineering",
+		description:
+			"Technical product support, fault investigation, software quality, and workflow automation approached through user impact and system behavior.",
+	}}
+>
+	<div class="support-page">
+		<p class="eyebrow">Product support / quality engineering</p>
+		<h1>Understand the failure. Protect the user journey. Verify the fix.</h1>
+		<p class="lead">
+			My engineering work includes diagnosing application behavior and communicating what it
+			means for users. I approach support and QA as connected disciplines: support identifies
+			what is failing in context; testing turns that knowledge into repeatable checks.
+		</p>
+
+		<section aria-labelledby="practice-title">
+			<h2 id="practice-title">Work across the product lifecycle</h2>
+			<div class="practice-grid">
+				<article>
+					<span>01 / Investigation</span><h3>Technical and application support</h3>
+					<p>
+						Reproduce reported behavior, inspect API responses and logs, trace
+						authentication or data paths, identify customer impact, and communicate
+						the next action clearly.
+					</p>
+				</article>
+				<article>
+					<span>02 / Prevention</span><h3>Manual and automated quality checks</h3>
+					<p>
+						Define expected behavior and edge cases, test authorization and
+						workflow boundaries, and turn reproducible regressions into checks.
+						I distinguish test design from automation actually implemented.
+					</p>
+				</article>
+				<article>
+					<span>03 / Reliability</span><h3>Operational diagnosis</h3>
+					<p>
+						Use service-health signals, error and latency trends, and database or
+						cache behavior to narrow a fault. Where a fix is made, verify the
+						relevant user journey rather than relying on an internal success message.
+					</p>
+				</article>
+				<article>
+					<span>04 / Process</span><h3>Workflow and documentation design</h3>
+					<p>
+						Design clear handoffs, issue records, escalation context, and
+						repeatable procedures. I explore automation tools for reducing
+						repetitive steps, but do not claim integrations or measured time
+						savings without supporting implementation evidence.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="process" aria-labelledby="process-title">
+			<p class="eyebrow">How I reason through an incident</p>
+			<h2 id="process-title">A user-first diagnostic loop</h2>
+			<ol>
+				<li><strong>Understand</strong><p>Confirm the user's goal, affected workflow, scope, and expected result.</p></li>
+				<li><strong>Reproduce</strong><p>Record steps, identities, inputs, environment, and observed behavior.</p></li>
+				<li><strong>Isolate</strong><p>Separate client, network, service, data, and configuration hypotheses.</p></li>
+				<li><strong>Resolve and retest</strong><p>Validate a mitigation or fix with an appropriate regression check.</p></li>
+				<li><strong>Communicate</strong><p>Explain impact, uncertainty, next steps, and reusable knowledge.</p></li>
+			</ol>
+		</section>
+
+		<section class="examples">
+			<p class="eyebrow">Experience-linked examples</p>
+			<h2>From applications I have worked on</h2>
+			<div class="example-grid">
+				<article>
+					<h3>Payments and account access</h3>
+					<p>
+						My <a href="/experience/truepeer-backend-engineer/">TruePeer experience</a>
+						includes service-health investigation, account-access tracing, and
+						verification around wallet, payment, and KYC workflows.
+					</p>
+				</article>
+				<article>
+					<h3>Tracking and response performance</h3>
+					<p>
+						My <a href="/experience/delivery-hero-fullstack/">Delivery Hero experience</a>
+						includes connecting interfaces with operational data and investigating
+						slow endpoints and query patterns that affect the tracking journey.
+					</p>
+				</article>
+			</div>
+			<p class="evidence">
+				These are documented areas of work, not newly invented customer incidents.
+				No SLA, CSAT, test coverage, or resolution-time metric is claimed without a
+				verified record.
+			</p>
+		</section>
+
+		<section class="next">
+			<h2>Quality is both technical and human.</h2>
+			<p>
+				Good support helps people make progress now. Good engineering improves the
+				system so the same issue is less likely to return. My work connects the two.
+			</p>
+			<a href="/experience/">Explore professional experience ↗</a>
+			<a href="mailto:paulbabatuyi@gmail.com?subject=Product%20support%20or%20QA%20enquiry">Discuss a support or QA role ↗</a>
+		</section>
+	</div>
+</PageLayout>
+
+<style>
+	.support-page { padding-bottom: 5rem; }
+	.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; color: var(--color-accent); margin-bottom: 1rem; }
+	h1 { font-family: ui-sans-serif,system-ui,sans-serif; font-size: clamp(2.5rem,5vw,4.5rem); font-weight: 750; line-height: 1.1; letter-spacing: -.05em; max-width: 21ch; }
+	.lead { font-family: ui-sans-serif,system-ui,sans-serif; font-size: 1.17rem; line-height: 1.75; margin: 2rem 0 4rem; opacity: .85; max-width: 72ch; }
+	h2 { font-family: ui-sans-serif,system-ui,sans-serif; font-size: clamp(1.6rem,3vw,2rem); font-weight: 700; letter-spacing: -.03em; }
+	h3 { font-family: ui-sans-serif,system-ui,sans-serif; font-size: 1.22rem; font-weight: 700; margin: 1rem 0; }
+	p { line-height: 1.75; }
+	section { margin-top: 4rem; }
+	.practice-grid,.example-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+	.practice-grid article,.example-grid article { padding: 1.7rem; border: 1px solid color-mix(in srgb,currentColor 17%,transparent); }
+	.practice-grid span { color: var(--color-accent); font-size: .73rem; letter-spacing: .08em; font-weight: 700; }
+	.practice-grid p,.example-grid p,.process p,.next p { opacity: .83; }
+	.process ol { list-style: none; counter-reset: diagnostic; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+	.process li { counter-increment: diagnostic; border-top: 1px solid color-mix(in srgb,currentColor 18%,transparent); padding-top: 1rem; }
+	.process li::before { content: "0" counter(diagnostic); color: var(--color-accent); display: block; margin-bottom: .5rem; font-size: .74rem; }
+	.process li p { margin-top: .5rem; }
+	.examples .evidence { font-size: .84rem; margin-top: 1rem; opacity: .68; }
+	.next { background: color-mix(in srgb,var(--color-accent) 8%,var(--color-global-bg)); padding: 2rem; }
+	.next p { margin: 1rem 0; max-width: 70ch; }
+	a { color: var(--color-accent); text-decoration: underline; text-underline-offset: .25em; }
+	.next a { display: inline-block; margin-right: 1.5rem; margin-top: .8rem; }
+	@media(max-width: 660px) { .practice-grid,.example-grid,.process ol { grid-template-columns: 1fr; } .practice-grid article,.example-grid article,.next { padding: 1.35rem; } }
+</style>

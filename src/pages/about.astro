@@ -6,29 +6,33 @@ import PageLayout from "@/layouts/Base.astro";
 	meta={{
 		title: "About",
 		description:
-			"About Paul Babatuyi: software engineering, technical product support, teaching, security research, and agricultural field data.",
+			"Paul Babatuyi's work in systems architecture, product quality, technical support, security research, teaching, and sensor-assisted agricultural data.",
 	}}
 >
 	<div class="about-page">
 		<p class="eyebrow">About / Paul Babatuyi</p>
-		<h1>Engineering, support, and curiosity about how systems behave.</h1>
+		<h1>I work at the intersection of systems, people, and evidence.</h1>
 		<p class="lead">
-			I'm a software engineer based in Lagos, Nigeria. I build frontend and backend software,
-			investigate product problems, and explain technical ideas to users and learners.
+			I'm a software engineer based in Lagos, Nigeria. I design and investigate complete
+			product workflows—from what a person experiences to how data, services, identities,
+			and infrastructure behave. I also work on support, quality, security research,
+			teaching, and technology for agricultural observation.
 		</p>
 		<div class="about-grid">
 			<section>
-				<h2>Build</h2><p>
-					My work includes Go and TypeScript services, REST and gRPC APIs, PostgreSQL and Redis, and
-					web and mobile interfaces. I care about reliable behavior, clear boundaries, and the
-					experience on the other side of an API.
+				<h2>Design & build</h2><p>
+					I think in terms of domain models, responsibilities, interface contracts, data consistency,
+					reliability, and trade-offs. My implementation work crosses web and mobile experiences,
+					service architecture, databases, and operational tooling. The technology is chosen to
+					serve the system, not define my identity.
 				</p>
 			</section>
 			<section>
-				<h2>Support</h2><p>
-					I use logs, metrics, API inspection, and database investigation to understand faults. Good
-					support also means explaining impact, documenting a workaround, verifying a fix, and
-					keeping people informed.
+				<h2>Support & assure quality</h2><p>
+					I connect a reported failure to the affected user journey, reproduce it across
+					client, service, identity, or data boundaries, and use evidence to narrow the cause.
+					Clear explanations, regression checks, and repeatable handoffs are part of the fix.
+					<a href="/support-quality/">Explore my support and quality approach</a>.
 				</p>
 			</section>
 			<section>
@@ -41,25 +45,26 @@ import PageLayout from "@/layouts/Base.astro";
 				</p>
 			</section>
 			<section>
-				<h2>Investigate</h2><p>
-					My security work focuses on authorized testing of APIs and access controls. I'm studying
-					AI security through hands-on labs. I describe methods and learning openly while reserving
-					findings for cases that are verified and appropriate to publish.
+				<h2>Research & verify</h2><p>
+					My security interests cover conventional client and server security, service identity,
+					cloud and infrastructure trust, and model-integrated applications. In controlled labs,
+					I separate intended permissions, test observations, persistent effects, and remediation
+					retests. I publish only appropriate, supportable findings.
 				</p>
 			</section>
 		</div>
 		<section class="field-note">
 			<p class="eyebrow">An unusual connection</p><h2>Software in the field</h2><p>
 				I studied plant physiology and crop production at the Federal University of Agriculture,
-				Abeokuta. For my lowland rice cultivar research, I built sensor software to collect and log
-				field data. That work connects my interest in agriculture with practical data collection and
-				software development.
+				Abeokuta. For my lowland rice research, I developed sensor software for collecting and logging
+				field observations. It connects experimental design with the data-system questions of
+				provenance, recording, quality, and interpretability—not simply a piece of hardware.
 			</p><a href="/field-research/">Read about the field research ↗</a>
 		</section>
 		<section class="next-links">
 			<h2>Explore the work</h2><div>
-				<a href="/notes/">Software projects ↗</a><a href="/experience/">Experience ↗</a><a
-					href="/research/">Security and AI ↗</a
+				<a href="/notes/">Systems projects ↗</a><a href="/experience/">Experience ↗</a><a
+					href="/support-quality/">Support & QA ↗</a><a href="/research/">Security research ↗</a
 				><a href="mailto:paulbabatuyi@gmail.com">Email me ↗</a>
 			</div>
 		</section>
