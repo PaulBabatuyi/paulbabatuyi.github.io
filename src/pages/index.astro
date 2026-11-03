@@ -3,30 +3,30 @@ import PageLayout from "@/layouts/Base.astro";
 
 const work = [
 	{
-		label: "Backend systems · Go / gRPC",
+		label: "Streaming design · bounded memory / data ownership",
 		title: "UploadStream",
-		text: "A file transfer service that streams uploads and downloads in chunks, with PostgreSQL metadata and user-owned file records.",
+		text: "Exploring streaming boundaries, memory-conscious data transfer, persistence, and how users retain ownership of files.",
 		path: "/notes/uploadstream/",
 		link: "https://github.com/PaulBabatuyi/UploadStream-gRPC",
 	},
 	{
-		label: "Product engineering · Go / PostgreSQL",
+		label: "Application architecture · separation of concerns",
 		title: "BMG Inventory API",
-		text: "An inventory API with authentication, item workflows, file handling, validation, and a layered service structure.",
+		text: "An inventory system organized around domain rules, identity, service boundaries, data consistency, and maintainability.",
 		path: "/notes/bmg-backend/",
 		link: "https://github.com/PaulBabatuyi/BMG-Go-Backend",
 	},
 	{
-		label: "Mobile interface · React Native",
+		label: "Product experience · navigation and user journeys",
 		title: "CarDate",
-		text: "A vehicle browsing app with sign-in, car listings, profile navigation, and a detail view. The repository shows the interface and navigation code.",
+		text: "A mobile product exploration of discovery, navigation, onboarding, and the information architecture of vehicle listings.",
 		path: "/notes/cardate/",
 		link: "https://github.com/PaulBabatuyi/CarDate",
 	},
 	{
-		label: "Field research · sensors / data",
+		label: "Agricultural systems · observation and data quality",
 		title: "Rice field data collection",
-		text: "Sensor software used to collect and log field data for my lowland rice cultivar research at FUNAAB.",
+		text: "Connecting research questions to sensor-assisted observation, data logging, and the limits of measurement evidence.",
 		path: "/field-research/",
 		link: null,
 	},
@@ -37,7 +37,7 @@ const work = [
 	meta={{
 		title: "Home",
 		description:
-			"Paul Babatuyi — software engineer, technical product support professional, educator, and researcher working across software and agricultural data.",
+			"Paul Babatuyi — software and system design, technical support, quality, traditional and AI security research, teaching, and agricultural technology.",
 	}}
 >
 	<div class="portfolio-home">
@@ -45,16 +45,17 @@ const work = [
 			<div>
 				<p class="eyebrow"><span class="signal"></span> Paul Babatuyi · Lagos, Nigeria</p>
 				<h1 id="hero-title">
-					I build software, solve product problems, and make technology easier to use.
+					I design systems around the people, data, and decisions they serve.
 				</h1>
 				<p class="intro">
-					I'm a software engineer with frontend and backend experience, alongside technical product
-					support and developer education. My work spans Go services, web and mobile interfaces, API
-					troubleshooting, cloud tooling, and clear technical writing.
+					I work across software architecture, product engineering, reliability, technical support,
+					and quality. I think about domain boundaries, data consistency, failure modes, and user
+					experience—then use the tools that fit the problem. My work also reaches security research,
+					technical education, and sensor-assisted agricultural data.
 				</p>
 				<div class="hero-actions">
 					<a class="primary-action" href="#selected-work"
-						>Explore my work <span aria-hidden="true">↗</span></a
+						>Explore case studies <span aria-hidden="true">↗</span></a
 					>
 					<a class="secondary-action" href="mailto:paulbabatuyi@gmail.com"
 						>Get in touch <span aria-hidden="true">↗</span></a
@@ -62,18 +63,18 @@ const work = [
 				</div>
 			</div>
 			<aside class="hero-panel" aria-label="Areas of work">
-				<p class="panel-heading">Across the stack and beyond</p>
+				<p class="panel-heading">The work, beyond any one stack</p>
 				<ul>
 					<li>
-						<span>01</span><strong>Engineering</strong><small>Frontend, backend, cloud</small>
+						<span>01</span><strong>Systems & product design</strong><small>Architecture, data, user journeys</small>
 					</li>
 					<li>
-						<span>02</span><strong>Product support</strong><small
-							>Diagnosis, reliability, users</small
+						<span>02</span><strong>Support & quality</strong><small
+							>Investigation, testing, reliability</small
 						>
 					</li>
-					<li><span>03</span><strong>Education</strong><small>Writing and teaching</small></li>
-					<li><span>04</span><strong>Research</strong><small>Security, AI, field data</small></li>
+					<li><span>03</span><strong>Security research</strong><small>Client, server, cloud, AI</small></li>
+					<li><span>04</span><strong>Research & education</strong><small>Agritech, writing, teaching</small></li>
 				</ul>
 			</aside>
 		</section>
@@ -82,7 +83,7 @@ const work = [
 			<div class="section-heading">
 				<div>
 					<p class="eyebrow">01 / Selected work</p><h2 id="work-title">
-						Problems, systems, and people
+						Systems designed around real constraints
 					</h2>
 				</div><a href="/notes/">All software projects ↗</a>
 			</div>
@@ -114,13 +115,13 @@ const work = [
 		<section class="section two-up" aria-label="Support and published writing">
 			<div class="feature-panel">
 				<p class="eyebrow">02 / Product support</p>
-				<h2>From an issue report to a useful fix.</h2>
+				<h2>Support and quality connect user experience to system behavior.</h2>
 				<p>
-					I investigate API, authentication, database, and service-health problems, connect
-					technical findings to user impact, and document steps that help teams and customers move
-					forward.
+					I investigate problems across user interfaces, identity, services, data, and operations.
+					The goal is to reproduce the failure, understand its impact, verify the correction,
+					and make the learning useful to customers and teammates.
 				</p>
-				<a href="/experience/">Experience and support work ↗</a>
+				<a href="/support-quality/">Explore support and QA ↗</a>
 			</div>
 			<div class="feature-panel feature-panel-accent">
 				<a
@@ -142,8 +143,9 @@ const work = [
 				<p class="eyebrow">03 / Published writing</p>
 				<h2>Explaining how the system works.</h2>
 				<p>
-					My freeCodeCamp tutorial builds a bank ledger in Go and PostgreSQL using double-entry
-					accounting, covering transactions, validation, and reconciliation.
+					My freeCodeCamp tutorial uses a bank ledger to explain a deeper systems concept:
+					transactional invariants, consistency, validation, and reconciliation, with an
+					implementation in Go and PostgreSQL.
 				</p>
 				<a
 					href="https://www.freecodecamp.org/news/build-a-bank-ledger-in-go-with-postgresql-using-the-double-entry-accounting-principle/"
@@ -157,7 +159,7 @@ const work = [
 			<div class="section-heading">
 				<div>
 					<p class="eyebrow">04 / Exploration</p><h2 id="exploration-title">
-						Research across disciplines
+						Security, systems, and the physical world
 					</h2>
 				</div>
 			</div>
@@ -165,33 +167,48 @@ const work = [
 				<article>
 					<span class="exploration-mark">S</span><div>
 						<h3>Security research</h3><p>
-							Building and reviewing tools for authorized API and access-control testing. Research
-							methods and verified findings are kept distinct.
+							Studying trust boundaries in client applications, servers, identity workflows,
+							cloud infrastructure, and API business logic through authorized testing.
 						</p><a href="/research/">Explore research ↗</a>
 					</div>
 				</article>
 				<article>
 					<span class="exploration-mark">A</span><div>
-						<h3>AI security learning</h3><p>
-							Working through hands-on AI red-teaming labs and studying how to evaluate
-							model-integrated applications.
+						<h3>AI system assurance</h3><p>
+							Building controlled red-team labs for retrieval, agents, model-integrated workflows,
+							authorization, persistent effects, and verification of hardened controls.
 						</p><a href="/research/#ai-security">Explore learning work ↗</a>
 					</div>
 				</article>
 				<article>
 					<span class="exploration-mark">F</span><div>
 						<h3>Agriculture and sensors</h3><p>
-							Applying software to field data collection in lowland rice research, grounded in my
-							plant physiology and crop production background.
+							Bringing software design and data-quality thinking to sensor-assisted observations
+							in lowland rice research.
 						</p><a href="/field-research/">Explore field research ↗</a>
 					</div>
 				</article>
 			</div>
 		</section>
 
+		<section class="section two-up" aria-label="More disciplines">
+			<div class="feature-panel">
+				<p class="eyebrow">05 / Quality and operations</p>
+				<h2>A reliable system includes the support experience.</h2>
+				<p>From repeatable fault investigation to regression checks and clear handoffs, I approach support and quality as part of product design rather than an afterthought.</p>
+				<a href="/support-quality/">Support and quality engineering ↗</a>
+			</div>
+			<div class="feature-panel">
+				<p class="eyebrow">06 / Architecture principles</p>
+				<h2>Design for change, correctness, and failure.</h2>
+				<p>Service boundaries, data models, consistency, reliability, and the user journey shape my decisions. Languages and frameworks are implementation choices, not a substitute for understanding the system.</p>
+				<a href="/notes/">Read the engineering case studies ↗</a>
+			</div>
+		</section>
+
 		<section class="closing">
 			<p class="eyebrow">Let's connect</p><h2>
-				Working on a product, technical support challenge, or research problem?
+				Building a product, investigating a quality issue, or exploring a research problem?
 			</h2><a class="primary-action" href="mailto:paulbabatuyi@gmail.com"
 				>Email Paul <span aria-hidden="true">↗</span></a
 			><div class="social-links">
