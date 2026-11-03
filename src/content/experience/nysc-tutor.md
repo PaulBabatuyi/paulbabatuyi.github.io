@@ -1,6 +1,6 @@
 ---
 title: "Computer Science & Web Development Tutor (NYSC)"
-description: "Taught computer science and web development to secondary school students"
+description: "Taught computing and web development through practical examples, supported examination preparation, and mentored students interested in technology."
 company: "Golden Gate B&G Primary & Secondary School"
 location: "Ogun, Nigeria"
 position: "Computer Science & Web Development Tutor"
@@ -10,31 +10,20 @@ type: "volunteer"
 order: 4
 ---
 
-## Role Overview
+During my National Youth Service Corps (NYSC) year, I taught computer science and introductory web development to secondary school students. I approached lessons as an opportunity to explain **how complete software systems fit together**, not simply how to memorize syntax.
 
-Computer Science and Web Development Tutor during National Youth Service Corps (NYSC), teaching secondary school students fundamental programming and web development concepts.
+## Teaching software as a connected system
 
-## Key Responsibilities
+- Taught introductory computer science and web development, covering HTML, CSS, JavaScript, and foundational Go concepts.
+- Used small web projects to make the relationship between interface behavior, application logic, and supporting services easier to understand.
+- Explained basic client/server responsibilities and request-response ideas through practical examples suitable for learners starting from first principles.
+- Connected classroom concepts to the way real applications are organized, helping students distinguish what users see from the logic that supports it.
 
-### Teaching & Curriculum
+## Learning support and technical communication
 
-- Taught computer science and introductory web development to secondary school students
-- Covered HTML, CSS, JavaScript basics, and introduction to Golang and simple backend concepts
-- Used practical examples and small projects to explain how websites and backend services work
-- Helped students connect classroom theory to how software is actually built in the real world
+- Broke unfamiliar programming concepts into guided steps and exercises, using demonstrations to connect theory with observable behavior.
+- Supported students preparing for WAEC and other examinations and assisted with academic activities beyond computing.
+- Mentored students interested in pursuing technology, helping them connect foundational skills to possible learning and career pathways.
+- Used teaching as a practice in clear technical communication: define the problem, establish a simple model, demonstrate it, and check understanding.
 
-### Student Support
-
-- Supported students preparing for WAEC and other exams
-- Assisted with academic work across various subjects as part of the national service year
-- Mentored students interested in pursuing technology careers
-
-## Impact
-
-Through hands-on teaching and practical demonstrations, I helped students understand the fundamentals of web development and sparked interest in software engineering among young learners in Nigeria.
-
-## Skills Applied
-
-**Teaching:** Computer Science, Web Development, Golang  
-**Technologies Taught:** HTML, CSS, JavaScript, Golang basics  
-**Program:** National Youth Service Corps (NYSC)
+**Scope:** This was an education and mentoring role, not a claim of professional cloud infrastructure ownership, production security engineering, or enterprise system design at the school.
