@@ -1,0 +1,62 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "Backend Engineer in Nigeria | Paul Babatuyi",
+		description:
+			"Explore Paul Babatuyi's backend engineering work in Nigeria: API design, service architecture, data consistency, reliability, access control, and system design.",
+	}}
+>
+	<article class="role-page">
+		<p class="eyebrow">Backend engineering / Nigeria</p>
+		<h1>Backend engineering built around reliable system behavior.</h1>
+		<p class="lead">
+			I'm Paul Babatuyi, a software engineer in Nigeria. My backend work focuses on the
+			systems behind products: service boundaries, API contracts, data models, identity,
+			transactional behavior, and the operational signals that help teams understand failures.
+		</p>
+
+		<section>
+			<h2>How I approach backend engineering</h2>
+			<div class="grid">
+				<div><h3>Service and API design</h3><p>Define responsibilities and stable interfaces between clients, services, and data stores. I consider authorization and validation part of the contract, not optional checks added after implementation.</p></div>
+				<div><h3>Data consistency</h3><p>Think about ownership, transaction boundaries, schema evolution, caching, and what happens when a workflow partially succeeds or a downstream dependency fails.</p></div>
+				<div><h3>Reliability and operations</h3><p>Use logs, service-health signals, latency, and error behavior to investigate issues. Verify the affected user workflow rather than relying only on a successful internal response.</p></div>
+				<div><h3>Security and identity</h3><p>Consider authentication, authorization, object ownership, cross-tenant boundaries, credential handling, and least privilege across application and infrastructure layers.</p></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Evidence from my engineering work</h2>
+			<ul>
+				<li><strong>TruePeer:</strong> worked around wallet, payment, and KYC workflows, service-health investigation, account access, and auditability.</li>
+				<li><strong>Delivery Hero Logistics:</strong> worked across tracking interfaces and service APIs, investigating slow endpoints and database query patterns.</li>
+				<li><strong>Flink Commerce:</strong> worked on commerce service responsibilities, database access, caching, monitoring, and repeatable delivery practices.</li>
+			</ul>
+			<p>These are documented areas of responsibility; I do not attach unverified performance metrics or claim ownership of security audits that were not part of the record.</p>
+		</section>
+
+		<section>
+			<h2>Selected backend and systems projects</h2>
+			<div class="projects">
+				<div><h3><a href="/notes/bmg-backend/">BMG Inventory API ↗</a></h3><p>Domain responsibilities, identity, validation, persistence, and maintainable application boundaries.</p><a href="https://github.com/PaulBabatuyi/BMG-Go-Backend">View source code ↗</a></div>
+				<div><h3><a href="/notes/uploadstream/">UploadStream ↗</a></h3><p>Streaming design, bounded-memory data transfer, persistence, and file ownership.</p><a href="https://github.com/PaulBabatuyi/UploadStream-gRPC">View source code ↗</a></div>
+				<div><h3><a href="/notes/realtimechat/">Real-time chat ↗</a></h3><p>Bidirectional communication, session lifecycle, delivery behavior, and persistence.</p><a href="https://github.com/PaulBabatuyi/reaTimeChat-gRPC">View source code ↗</a></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>System design is more than choosing a framework</h2>
+			<p>I pay attention to data-intensive application concerns: consistency, failure handling, scalability trade-offs, observability, and the cost of distributing responsibilities across services. The right architecture depends on product constraints, not on adopting a fashionable pattern.</p>
+			<p>For related work, explore my <a href="/experience/">professional experience</a>, <a href="/notes/">software projects</a>, and <a href="/research/">application and infrastructure security research</a>.</p>
+		</section>
+
+		<section class="contact"><h2>Discuss backend engineering or system design</h2><p>I'm open to software engineering opportunities and practical collaborations in Nigeria and remote teams.</p><a href="mailto:paulbabatuyi@gmail.com?subject=Backend%20engineering%20enquiry">Contact Paul ↗</a></section>
+	</article>
+</PageLayout>
+
+<style>
+.role-page{max-width:68rem;padding-bottom:5rem}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--color-accent);margin-bottom:1rem}h1{font:750 clamp(2.5rem,5vw,4.5rem)/1.08 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;max-width:22ch}.lead{font:1.18rem/1.75 ui-sans-serif,system-ui,sans-serif;max-width:72ch;margin:2rem 0 4rem;opacity:.85}section{margin-top:4rem}h2{font:700 clamp(1.6rem,3vw,2rem) ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:1.3rem}h3{font:700 1.15rem ui-sans-serif,system-ui,sans-serif;margin-bottom:.7rem}p,li{line-height:1.8;opacity:.85}.grid,.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid>div,.projects>div{border:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:1.5rem}.projects{grid-template-columns:repeat(3,minmax(0,1fr))}ul{padding-left:1.3rem}li{margin:.8rem 0}a{color:var(--color-accent);text-decoration:underline;text-underline-offset:.25em}.contact{padding:2rem;background:color-mix(in srgb,var(--color-accent) 8%,var(--color-global-bg))}.contact p{margin:1rem 0}@media(max-width:700px){.grid,.projects{grid-template-columns:1fr}.contact{padding:1.4rem}}
+</style>

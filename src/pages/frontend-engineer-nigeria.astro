@@ -1,0 +1,62 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "Frontend Engineer in Nigeria | Paul Babatuyi",
+		description:
+			"Explore Paul Babatuyi's frontend and product engineering work in Nigeria: user journeys, web and mobile interfaces, application integration, usability, and quality.",
+	}}
+>
+	<article class="role-page">
+		<p class="eyebrow">Frontend and product engineering / Nigeria</p>
+		<h1>Frontend engineering that connects product intent to real user journeys.</h1>
+		<p class="lead">
+			I'm Paul Babatuyi, a software engineer in Nigeria working across frontend interfaces,
+			mobile experiences, and the systems that support them. I approach frontend engineering
+			as more than screen implementation: it is the design of clear interactions, useful
+			information, resilient states, and dependable connections to application services.
+		</p>
+
+		<section>
+			<h2>What I consider when building an interface</h2>
+			<div class="grid">
+				<div><h3>User journeys and information architecture</h3><p>Organize screens and navigation around what a person is trying to accomplish. Make the next action and the information needed to take it clear.</p></div>
+				<div><h3>Application integration</h3><p>Connect interface states to API contracts, identity, and data. Handle loading, empty, error, and success states as part of the product behavior.</p></div>
+				<div><h3>Responsive product experiences</h3><p>Consider different screen sizes, input methods, and contexts of use when shaping web and mobile interactions.</p></div>
+				<div><h3>Quality and reliability</h3><p>Reproduce interface issues, trace them across client and service boundaries, and verify fixes against the workflow a user needs to complete.</p></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Experience across interfaces and services</h2>
+			<ul>
+				<li><strong>Delivery Hero Logistics:</strong> worked across a tracking interface and supporting service APIs, connecting operational information to a customer-facing journey and investigating response performance.</li>
+				<li><strong>CarDate:</strong> explored mobile discovery, navigation, onboarding, profile flows, and vehicle listing information architecture.</li>
+				<li><strong>Full product perspective:</strong> my experience across backend services, databases, identity, and support helps me reason about what happens beyond the visible screen.</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>Selected frontend and product work</h2>
+			<div class="projects">
+				<div><h3><a href="/notes/cardate/">CarDate mobile interface ↗</a></h3><p>A mobile product exploration of vehicle discovery, navigation, and sign-in journeys.</p><a href="https://github.com/PaulBabatuyi/CarDate">View source code ↗</a></div>
+				<div><h3><a href="/experience/">Explore documented experience ↗</a></h3><p>Interface and service integration, real-time operational information, and response performance.</p></div>
+				<div><h3><a href="/support-quality/">Support and quality ↗</a></h3><p>How user reports, reproducible issues, and regression checks connect to better product experiences.</p></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Frontend is part of the whole system</h2>
+			<p>I value clear component responsibilities and maintainable interface structure, but also the service contracts, data consistency, access controls, and operational behavior behind the experience. Good product engineering connects these layers instead of optimizing one in isolation.</p>
+			<p>Explore my <a href="/notes/">project case studies</a>, <a href="/experience/">professional experience</a>, and <a href="/about/">approach to software engineering</a>.</p>
+		</section>
+
+		<section class="contact"><h2>Discuss frontend or product engineering</h2><p>I'm open to software engineering opportunities and collaborations in Nigeria and with remote teams.</p><a href="mailto:paulbabatuyi@gmail.com?subject=Frontend%20engineering%20enquiry">Contact Paul ↗</a></section>
+	</article>
+</PageLayout>
+
+<style>
+.role-page{max-width:68rem;padding-bottom:5rem}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--color-accent);margin-bottom:1rem}h1{font:750 clamp(2.5rem,5vw,4.5rem)/1.08 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;max-width:22ch}.lead{font:1.18rem/1.75 ui-sans-serif,system-ui,sans-serif;max-width:72ch;margin:2rem 0 4rem;opacity:.85}section{margin-top:4rem}h2{font:700 clamp(1.6rem,3vw,2rem) ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:1.3rem}h3{font:700 1.15rem ui-sans-serif,system-ui,sans-serif;margin-bottom:.7rem}p,li{line-height:1.8;opacity:.85}.grid,.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid>div,.projects>div{border:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:1.5rem}.projects{grid-template-columns:repeat(3,minmax(0,1fr))}ul{padding-left:1.3rem}li{margin:.8rem 0}a{color:var(--color-accent);text-decoration:underline;text-underline-offset:.25em}.contact{padding:2rem;background:color-mix(in srgb,var(--color-accent) 8%,var(--color-global-bg))}.contact p{margin:1rem 0}@media(max-width:700px){.grid,.projects{grid-template-columns:1fr}.contact{padding:1.4rem}}
+</style>

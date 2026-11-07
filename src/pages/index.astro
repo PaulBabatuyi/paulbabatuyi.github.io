@@ -35,9 +35,9 @@ const work = [
 
 <PageLayout
 	meta={{
-		title: "Home",
+		title: "Software Engineer in Nigeria | Paul Babatuyi",
 		description:
-			"Paul Babatuyi — software and system design, technical support, quality, traditional and AI security research, teaching, and agricultural technology.",
+			"Paul Babatuyi is a Nigeria-based software engineer working across backend and frontend development, system architecture, product engineering, and AI engineering.",
 	}}
 >
 	<div class="portfolio-home">
@@ -48,10 +48,11 @@ const work = [
 					I engineer solutions that connect systems, people, and real-world problems.
 				</h1>
 				<p class="intro">
-					I work across software architecture, product engineering, reliability, technical support,
-					and quality. I think about domain boundaries, data consistency, failure modes, and user
-					experience—then use the tools that fit the problem. My work also reaches security research,
-					technical education, and sensor-assisted agricultural data.
+					I'm a software engineer in Nigeria working across backend services, frontend and mobile
+					applications, system architecture, and product engineering. I also work in technical
+					support, quality engineering, application security, cybersecurity research, and AI engineering.
+					I focus on how complete products behave—from user experience and data consistency to
+					reliability, access control, and failure handling.
 				</p>
 				<div class="hero-actions">
 					<a class="primary-action" href="#selected-work"
@@ -77,6 +78,21 @@ const work = [
 					<li><span>04</span><strong>Research & education</strong><small>Agritech, writing, teaching</small></li>
 				</ul>
 			</aside>
+		</section>
+
+		<section class="section role-links" aria-labelledby="roles-title">
+			<div class="section-heading">
+				<div>
+					<p class="eyebrow">Engineering focus</p>
+					<h2 id="roles-title">Explore my engineering work by discipline</h2>
+				</div>
+			</div>
+			<div class="role-link-grid">
+				<a href="/backend-engineer-nigeria/"><strong>Backend engineering</strong><span>APIs, service architecture, data systems, reliability and security ↗</span></a>
+				<a href="/frontend-engineer-nigeria/"><strong>Frontend & product engineering</strong><span>Web and mobile experiences, user journeys and application integration ↗</span></a>
+				<a href="/ai-engineer-nigeria/"><strong>AI engineering</strong><span>LLM applications, retrieval, agents, tool integration and evaluation ↗</span></a>
+				<a href="/research/"><strong>Cybersecurity</strong><span>Client, application, API, identity, cloud and infrastructure security ↗</span></a>
+			</div>
 		</section>
 
 		<section class="section" id="selected-work" aria-labelledby="work-title">
@@ -174,10 +190,10 @@ const work = [
 				</article>
 				<article>
 					<span class="exploration-mark">A</span><div>
-						<h3>AI system assurance</h3><p>
-							Building controlled red-team labs for retrieval, agents, model-integrated workflows,
-							authorization, persistent effects, and verification of hardened controls.
-						</p><a href="/research/#ai-security">Explore learning work ↗</a>
+						<h3>AI engineering</h3><p>
+							Exploring LLM-integrated products, retrieval, agent workflows, tool integration,
+							evaluation, and reliable application behavior.
+						</p><a href="/ai-engineer-nigeria/">Explore AI engineering ↗</a>
 					</div>
 				</article>
 				<article>
@@ -488,4 +504,10 @@ const work = [
 			padding: 1.25rem;
 		}
 	}
+	.role-link-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+	.role-link-grid a { display:flex; flex-direction:column; gap:.7rem; border:1px solid color-mix(in srgb,currentColor 18%,transparent); padding:1.4rem; text-decoration:none; }
+	.role-link-grid a strong { font-size:1.05rem; }
+	.role-link-grid a span { opacity:.75; line-height:1.6; }
+	.role-link-grid a:hover { border-color:var(--color-accent); }
+	@media(max-width:700px) { .role-link-grid { grid-template-columns:1fr; } }
 </style>

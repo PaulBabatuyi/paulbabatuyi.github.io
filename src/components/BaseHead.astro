@@ -42,7 +42,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 
 {/* Open Graph / Facebook */}
 <meta content={articleDate ? "article" : "website"} property="og:type" />
-<meta content={title} property="og:title" />
+<meta content={siteTitle} property="og:title" />
 <meta content={description} property="og:description" />
 <meta content={canonicalURL} property="og:url" />
 <meta content={siteConfig.title} property="og:site_name" />
@@ -62,7 +62,7 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 {/* Twitter */}
 <meta content="summary_large_image" property="twitter:card" />
 <meta content={canonicalURL} property="twitter:url" />
-<meta content={title} property="twitter:title" />
+<meta content={siteTitle} property="twitter:title" />
 <meta content={description} property="twitter:description" />
 <meta content={socialImageURL} property="twitter:image" />
 
@@ -89,3 +89,33 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 }
 
 <meta content={Astro.generator} name="generator" />
+
+{/* Person and website structured data */}
+{
+ Astro.url.pathname === "/" && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+   "@context": "https://schema.org",
+   "@graph": [
+    {
+     "@type": "Person",
+     "@id": new URL("/#person", siteConfig.url).href,
+     name: "Paul Babatuyi",
+     url: siteConfig.url,
+     jobTitle: "Software Engineer",
+     description: "Software engineer in Nigeria working across backend and frontend engineering, system architecture, product engineering, technical support, quality, AI engineering, and cybersecurity research.",
+     address: { "@type": "PostalAddress", addressCountry: "NG" },
+     sameAs: ["https://github.com/PaulBabatuyi", "https://linkedin.com/in/paulbabatuyi"],
+     knowsAbout: ["Software engineering", "Backend engineering", "Frontend engineering", "Software architecture", "System design", "API design", "Application security", "Cloud and infrastructure security", "Cybersecurity research", "AI engineering", "Quality engineering", "Technical product support", "Workflow automation", "Internet of Things"]
+    },
+    {
+     "@type": "WebSite",
+     "@id": new URL("/#website", siteConfig.url).href,
+     url: siteConfig.url,
+     name: "Paul Babatuyi",
+     inLanguage: "en",
+     author: { "@id": new URL("/#person", siteConfig.url).href }
+    }
+   ]
+  })} />
+ )
+}

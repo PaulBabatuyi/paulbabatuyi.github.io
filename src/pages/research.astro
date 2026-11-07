@@ -4,19 +4,19 @@ import PageLayout from "@/layouts/Base.astro";
 
 <PageLayout
 	meta={{
-		title: "Security Research",
+		title: "Cybersecurity Research in Nigeria | Paul Babatuyi",
 		description:
-			"Security research across client applications, APIs, cloud and infrastructure boundaries, and AI-integrated systems, with evidence-led testing.",
+			"Cybersecurity research across client applications, APIs, authentication, authorization, business logic, cloud environments, and infrastructure boundaries, with evidence-led testing.",
 	}}
 >
 	<div class="research-page">
-		<p class="eyebrow">Security research / trust boundaries</p>
+		<p class="eyebrow">Cybersecurity / trust boundaries</p>
 		<h1>Security is a system property, not a single tool or model.</h1>
 		<p class="lead">
-			I study how client applications, server-side services, data stores, infrastructure, and
-			AI-integrated workflows enforce trust. My approach is to define the intended permission
-			contract, reproduce behavior in authorized environments, and distinguish observations
-			from demonstrated security impact.
+			I study how client applications, server-side services, data stores, and infrastructure enforce
+			trust. My approach is to define the intended permission contract, reproduce behavior in
+			authorized environments, and distinguish observations from demonstrated security impact.
+			My AI engineering work is presented separately from this cybersecurity focus.
 		</p>
 
 		<section aria-labelledby="security-surfaces">
@@ -50,16 +50,7 @@ import PageLayout from "@/layouts/Base.astro";
 						without presenting exploratory work as a completed cloud assessment.
 					</p>
 				</article>
-				<article id="ai-security">
-					<span>04 / AI-integrated systems</span>
-					<h3>Models, retrieval, agents, and tools</h3>
-					<p>
-						I'm building hands-on AI red-teaming labs covering prompt injection, retrieval
-						boundaries, model extraction, tool authorization, agent protocols, and supply
-						chain trust. The focus is on applications and durable effects, not whether a
-						model merely produces an unsafe-looking answer.
-					</p>
-				</article>
+				 
 			</div>
 		</section>
 
@@ -76,12 +67,13 @@ import PageLayout from "@/layouts/Base.astro";
 
 		<section class="lab-note" aria-labelledby="lab-title">
 			<p class="eyebrow">Selected practice / controlled lab</p>
-			<h2 id="lab-title">Testing an AI-assisted workflow as a security boundary</h2>
+			<h2 id="lab-title">AI application security research (a separate security discipline)</h2>
 			<p>
-				One strand of my private AI red-team lab work tests whether model-generated proposals
-				can cross an application's authorization boundary. I use separate test actors,
-				deliberately vulnerable and hardened policies, HTTP evidence, and persistent-state
-				checks to distinguish a misleading response from an unauthorized committed effect.
+				Separately from AI engineering, I also study the security of AI-integrated applications. My
+				controlled red-team labs test prompt injection, retrieval boundaries, model extraction,
+				agent protocols, tool authorization, and supply-chain trust. I verify whether a model
+				output causes an unauthorized application effect rather than treating unsafe text alone
+				as proof of compromise.
 			</p>
 			<p>
 				The labs are controlled exercises, not claims of compromise against third-party
@@ -89,7 +81,8 @@ import PageLayout from "@/layouts/Base.astro";
 				the work is being completed and reviewed.
 			</p>
 			<p>
-				For earlier learning material, see my
+				For the AI engineering discipline, see my <a href="/ai-engineer-nigeria/">AI engineering page</a>.
+				For public learning material, see my
 				<a href="https://github.com/PaulBabatuyi/airt" target="_blank" rel="noopener noreferrer">public AIRT fork</a>;
 				my more advanced lab implementation is maintained separately.
 			</p>
