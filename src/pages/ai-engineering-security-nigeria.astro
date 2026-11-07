@@ -1,0 +1,51 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "AI Engineering & Security in Nigeria | Paul Babatuyi",
+		description:
+			"Paul Babatuyi explores AI engineering and application security in Nigeria, focusing on LLM-integrated applications, retrieval, agents, tool permissions, evaluation, and red-team testing.",
+	}}
+>
+	<article class="role-page">
+		<p class="eyebrow">AI engineering and application security / Nigeria</p>
+		<h1>Building and testing AI-integrated systems with security in mind.</h1>
+		<p class="lead">
+			I'm Paul Babatuyi, a software engineer in Nigeria developing practical expertise in
+			AI-integrated application design and security. My focus is on the software around
+			models: retrieval, tools, identity, data access, application workflows, evaluation,
+			and the controls that determine what an AI-enabled product is allowed to do.
+		</p>
+
+		<section>
+			<h2>Where my AI engineering focus sits</h2>
+			<div class="grid">
+				<div><h3>LLM application architecture</h3><p>Understand how model calls fit into application services, user workflows, retrieval components, tools, and persistent data—not just how to prompt a model.</p></div>
+				<div><h3>Retrieval and data boundaries</h3><p>Examine how context is selected and supplied, which identities can access source data, and how untrusted content can influence downstream actions.</p></div>
+				<div><h3>Agents and tool authorization</h3><p>Study the boundary between model-generated proposals and application permissions, including whether a tool action is independently authorized by the system.</p></div>
+				<div><h3>Evaluation and red teaming</h3><p>Use controlled test cases, repeatable workflows, and evidence of application effects to assess behavior and verify hardened controls.</p></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Hands-on AI security research</h2>
+			<p>My current practical work includes controlled red-team labs for prompt injection, retrieval boundaries, model extraction, agent protocols, tool authorization, and supply-chain trust. I distinguish model output from a real application effect, and test whether a permission boundary actually prevents an unauthorized action.</p>
+			<p>The work is carried out in controlled environments. I do not present private lab exercises as production deployments or claim that I train foundation models.</p>
+			<p><a href="/research/">Read the security research overview ↗</a> · <a href="https://github.com/PaulBabatuyi/airt" target="_blank" rel="noopener noreferrer">View my public AIRT fork ↗</a></p>
+		</section>
+
+		<section>
+			<h2>Software engineering foundations matter</h2>
+			<p>AI features still depend on ordinary engineering disciplines: API design, authentication, authorization, data consistency, service reliability, observability, and quality assurance. My wider software engineering experience helps me examine the complete application boundary around an AI component.</p>
+			<p>For related work, see my <a href="/backend-engineer-nigeria/">backend engineering</a>, <a href="/frontend-engineer-nigeria/">frontend and product engineering</a>, and <a href="/notes/">software project case studies</a>.</p>
+		</section>
+
+		<section class="contact"><h2>Discuss AI application engineering or security</h2><p>I'm interested in opportunities and collaborations involving secure AI-enabled products, application assurance, and practical evaluation.</p><a href="mailto:paulbabatuyi@gmail.com?subject=AI%20engineering%20enquiry">Contact Paul ↗</a></section>
+	</article>
+</PageLayout>
+
+<style>
+.role-page{max-width:68rem;padding-bottom:5rem}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--color-accent);margin-bottom:1rem}h1{font:750 clamp(2.5rem,5vw,4.5rem)/1.08 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;max-width:22ch}.lead{font:1.18rem/1.75 ui-sans-serif,system-ui,sans-serif;max-width:72ch;margin:2rem 0 4rem;opacity:.85}section{margin-top:4rem}h2{font:700 clamp(1.6rem,3vw,2rem) ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:1.3rem}h3{font:700 1.15rem ui-sans-serif,system-ui,sans-serif;margin-bottom:.7rem}p{line-height:1.8;opacity:.85}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid>div{border:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:1.5rem}a{color:var(--color-accent);text-decoration:underline;text-underline-offset:.25em}.contact{padding:2rem;background:color-mix(in srgb,var(--color-accent) 8%,var(--color-global-bg))}.contact p{margin:1rem 0}@media(max-width:700px){.grid{grid-template-columns:1fr}.contact{padding:1.4rem}}
+</style>
