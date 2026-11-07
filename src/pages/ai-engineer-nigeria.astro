@@ -1,0 +1,51 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout
+	meta={{
+		title: "AI Engineer in Nigeria | Paul Babatuyi",
+		description:
+			"Paul Babatuyi explores AI engineering in Nigeria, focusing on LLM-integrated applications, retrieval-augmented generation, agents, tool integration, evaluation, and reliable AI product workflows.",
+	}}
+>
+	<article class="role-page">
+		<p class="eyebrow">AI engineering / Nigeria</p>
+		<h1>Engineering useful, reliable AI-powered applications.</h1>
+		<p class="lead">
+			I'm Paul Babatuyi, a software engineer in Nigeria developing practical AI engineering
+			expertise. My focus is on the architecture around foundation models: application workflows,
+			retrieval, tool integration, orchestration, evaluation, data handling, and the reliability
+			needed to make AI features useful in real products.
+		</p>
+
+		<section>
+			<h2>How I approach AI engineering</h2>
+			<div class="grid">
+				<div><h3>LLM application architecture</h3><p>Understand how model calls fit into application services, user workflows, retrieval components, tools, and persistent data—not just how to prompt a model.</p></div>
+				<div><h3>Retrieval and context design</h3><p>Consider how relevant context is retrieved, ranked, assembled, and supplied to a model, and how data quality and provenance affect the output.</p></div>
+				<div><h3>Agents and tool integration</h3><p>Design tool interfaces and agent workflows with explicit inputs, constrained capabilities, predictable state transitions, and human oversight where appropriate.</p></div>
+				<div><h3>Evaluation and reliability</h3><p>Evaluate output quality, task completion, latency, failure modes, and consistency with representative test cases before relying on an AI feature.</p></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Applied AI engineering practice</h2>
+			<p>My practical learning focuses on how LLMs are integrated into software products: retrieval-augmented generation, agent workflows, tool calling, prompt and context management, evaluation, and the application controls surrounding model behavior.</p>
+			<p>I distinguish application engineering from foundation-model research: my focus is integrating and evaluating models within useful software systems, not claiming to train foundation models.</p>
+			<p><a href="/research/">Explore cybersecurity research ↗</a> · <a href="https://github.com/PaulBabatuyi/airt" target="_blank" rel="noopener noreferrer">View my public AIRT fork ↗</a></p>
+		</section>
+
+		<section>
+			<h2>Software engineering foundations matter</h2>
+			<p>AI features still depend on ordinary engineering disciplines: API design, authentication, authorization, data consistency, service reliability, observability, and quality assurance. My wider software engineering experience helps me examine the complete application boundary around an AI component.</p>
+			<p>For related work, see my <a href="/backend-engineer-nigeria/">backend engineering</a>, <a href="/frontend-engineer-nigeria/">frontend and product engineering</a>, and <a href="/notes/">software project case studies</a>.</p>
+		</section>
+
+		<section class="contact"><h2>Discuss AI application engineering or security</h2><p>I'm interested in opportunities and collaborations involving secure AI-enabled products, application assurance, and practical evaluation.</p><a href="mailto:paulbabatuyi@gmail.com?subject=AI%20engineering%20enquiry">Contact Paul ↗</a></section>
+	</article>
+</PageLayout>
+
+<style>
+.role-page{max-width:68rem;padding-bottom:5rem}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700;color:var(--color-accent);margin-bottom:1rem}h1{font:750 clamp(2.5rem,5vw,4.5rem)/1.08 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;max-width:22ch}.lead{font:1.18rem/1.75 ui-sans-serif,system-ui,sans-serif;max-width:72ch;margin:2rem 0 4rem;opacity:.85}section{margin-top:4rem}h2{font:700 clamp(1.6rem,3vw,2rem) ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;margin-bottom:1.3rem}h3{font:700 1.15rem ui-sans-serif,system-ui,sans-serif;margin-bottom:.7rem}p{line-height:1.8;opacity:.85}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid>div{border:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:1.5rem}a{color:var(--color-accent);text-decoration:underline;text-underline-offset:.25em}.contact{padding:2rem;background:color-mix(in srgb,var(--color-accent) 8%,var(--color-global-bg))}.contact p{margin:1rem 0}@media(max-width:700px){.grid{grid-template-columns:1fr}.contact{padding:1.4rem}}
+</style>
