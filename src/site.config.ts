@@ -15,7 +15,7 @@ export const siteConfig: SiteConfig = {
 	},
 	// Used as the default description meta property and webmanifest description
 	description:
-		"Paul Babatuyi works across software and system architecture, product engineering, technical support and quality, security research, technical education, and agricultural data systems.",
+		"Paul Babatuyi is a software engineer in Nigeria working across backend and frontend engineering, system architecture, product development, technical support, quality, and AI application security research.",
 	// HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
 	lang: "en-GB",
 	// Meta property, found in src/components/BaseHead.astro L:42
