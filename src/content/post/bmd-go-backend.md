@@ -2,6 +2,7 @@
 title: "REST API with Clean Architecture in Go"
 description: "From 1,500-line spaghetti code to maintainable layers: lessons learned rebuilding an inventory API with proper separation of concerns"
 publishDate: "17 Jan 2026"
+draft: true
 tags: ["golang", "clean-architecture", "rest-api", "backend", "software-design", "best-practices"]
 ---
 
@@ -52,7 +53,7 @@ func (h *UserHandler) Create(w http.ResponseWriter, r *http.Request) {
     var dto CreateUserDTO
     parseJSON(r.Body, &dto)
     
-    user, err := h.userService.Create(ctx, dto)
+    user, err := h.userService.Create(r.Context(), dto)
     writeJSON(w, 201, user)
 }
 
