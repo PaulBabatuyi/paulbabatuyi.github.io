@@ -2,6 +2,7 @@
 title: "File Upload-Stream Service with gRPC "
 description: "Learn how to build a scalable file upload/download service using gRPC streaming that handles large files gracefully without memory bloat"
 publishDate: "21 Jan 2026"
+draft: true
 tags: ["golang", "grpc", "backend", "streaming", "file-upload", "production"]
 ---
 ## How to Build a Production-Ready File Upload Service with gRPC Streaming in Go

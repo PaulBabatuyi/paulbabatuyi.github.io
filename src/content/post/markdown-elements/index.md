@@ -2,6 +2,7 @@
 title: "Go Backend Simplest Redis Caching"
 description: "Reduce database hits and boost API response times by 10x with Redis caching in Go. A practical guide with benchmarks and real-world examples."
 publishDate: "19 Jan 2026"
+draft: true
 tags: ["golang", "redis", "caching", "performance", "backend", "optimization"]
 ---
 

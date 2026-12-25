@@ -31,11 +31,11 @@ jobs:
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
         # use astro check for issues
       - name: Run Astro check
-        run: pnpm astro check
+        run: pnpm check
 
         # ensure build works
       - name: Run Astro build
